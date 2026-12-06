@@ -205,6 +205,27 @@ db.exec(`
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
   CREATE INDEX IF NOT EXISTS idx_promo_codes_code ON promo_codes(code);
+
+  CREATE TABLE IF NOT EXISTS kkt_devices (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    serial_number TEXT UNIQUE NOT NULL,
+    fn_number TEXT,
+    inn TEXT,
+    point TEXT NOT NULL,
+    provider TEXT DEFAULT 'yookassa',
+    api_url TEXT,
+    api_key TEXT,
+    api_secret TEXT,
+    vat_code TEXT DEFAULT '1',
+    is_active INTEGER DEFAULT 1,
+    status TEXT DEFAULT 'active',
+    last_check DATETIME,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE INDEX IF NOT EXISTS idx_kkt_point ON kkt_devices(point);
+  CREATE INDEX IF NOT EXISTS idx_kkt_active ON kkt_devices(is_active);
 `);
 
 // Список колонок таблицы — одинаково работает для better-sqlite3 и libsql.

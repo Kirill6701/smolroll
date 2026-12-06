@@ -425,4 +425,73 @@ router.get('/stats', requirePerm('stats_view'), (req, res) => {
   });
 });
 
+// ---- KKTs (Online Cash Registers) ----
+router.get('/kkt', requirePerm('kkt_manage'), (req, res) => {
+  const kkts = db.prepare('SELECT * FROM kkt_devices ORDER BY point, name').all();
+  res.json(kkts);
+});
+
+router.post('/kkt', requirePerm('kkt_manage'), (req, res) => {
+  const { name, serial_number, fn_number, inn, point, provider, api_url, api_key, api_secret, vat_code, is_active } = req.body;
+  if (!name || !serial_number || !point) {
+    return res.status(400).json({ error: 'Название, серийный номер и точка обязательны' });
+  }
+  const existing = db.prepare('SELECT id FROM kkt_devices WHERE serial_number = ?').get(serial_number);
+  if (existing) return res.status(409).json({ error: 'ККТ с таким серийным номером уже существует' });
+  const result = db.prepare(`
+    INSERT INTO kkt_devices (name, serial_number, fn_number, inn, point, provider, api_url, api_key, api_secret, vat_code, is_active)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(name, serial_number, fn_number || null, inn || null, point, provider || 'yookassa', api_url || null, api_key || null, api_secret || null, vat_code || '1', is_active ? 1 : 0);
+  logAction(req.session.adminId, 'create_kkt', 'kkt_device', result.lastInsertRowid, name);
+  res.status(201).json({ ok: true, id: result.lastInsertRowid });
+});
+
+router.put('/kkt/:id', requirePerm('kkt_manage'), (req, res) => {
+  const id = Number.parseInt(req.params.id, 10);
+  const kkt = db.prepare('SELECT * FROM kkt_devices WHERE id = ?').get(id);
+  if (!kkt) return res.status(404).json({ error: 'ККТ не найдена' });
+  const { name, serial_number, fn_number, inn, point, provider, api_url, api_key, api_secret, vat_code, is_active, status } = req.body;
+  if (serial_number && serial_number !== kkt.serial_number) {
+    const existing = db.prepare('SELECT id FROM kkt_devices WHERE serial_number = ?').get(serial_number);
+    if (existing) return res.status(409).json({ error: 'ККТ с таким серийным номером уже существует' });
+  }
+  const updates = [];
+  const params = [];
+  if (name !== undefined) { updates.push('name = ?'); params.push(name); }
+  if (serial_number !== undefined) { updates.push('serial_number = ?'); params.push(serial_number); }
+  if (fn_number !== undefined) { updates.push('fn_number = ?'); params.push(fn_number); }
+  if (inn !== undefined) { updates.push('inn = ?'); params.push(inn); }
+  if (point !== undefined) { updates.push('point = ?'); params.push(point); }
+  if (provider !== undefined) { updates.push('provider = ?'); params.push(provider); }
+  if (api_url !== undefined) { updates.push('api_url = ?'); params.push(api_url); }
+  if (api_key !== undefined) { updates.push('api_key = ?'); params.push(api_key); }
+  if (api_secret !== undefined) { updates.push('api_secret = ?'); params.push(api_secret); }
+  if (vat_code !== undefined) { updates.push('vat_code = ?'); params.push(vat_code); }
+  if (is_active !== undefined) { updates.push('is_active = ?'); params.push(is_active ? 1 : 0); }
+  if (status !== undefined) { updates.push('status = ?'); params.push(status); }
+  if (updates.length === 0) return res.status(400).json({ error: 'Нет полей для обновления' });
+  updates.push('updated_at = CURRENT_TIMESTAMP');
+  params.push(id);
+  db.prepare(`UPDATE kkt_devices SET ${updates.join(', ')} WHERE id = ?`).run(...params);
+  logAction(req.session.adminId, 'update_kkt', 'kkt_device', id, JSON.stringify(req.body));
+  res.json({ ok: true });
+});
+
+router.delete('/kkt/:id', requirePerm('kkt_manage'), (req, res) => {
+  const id = Number.parseInt(req.params.id, 10);
+  const kkt = db.prepare('SELECT name FROM kkt_devices WHERE id = ?').get(id);
+  if (!kkt) return res.status(404).json({ error: 'ККТ не найдена' });
+  db.prepare('DELETE FROM kkt_devices WHERE id = ?').run(id);
+  logAction(req.session.adminId, 'delete_kkt', 'kkt_device', id, kkt.name);
+  res.json({ ok: true });
+});
+
+// Получить активную ККТ для точки (для использования при оформлении чека)
+router.get('/kkt/by-point/:point', (req, res) => {
+  const point = req.params.point;
+  const kkt = db.prepare('SELECT * FROM kkt_devices WHERE point = ? AND is_active = 1 AND status = \'active\' ORDER BY id LIMIT 1').get(point);
+  if (!kkt) return res.status(404).json({ error: 'Активная ККТ для этой точки не найдена' });
+  res.json(kkt);
+});
+
 module.exports = router;

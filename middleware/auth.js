@@ -3,7 +3,7 @@ const db = require('../db');
 const PERMISSION_KEYS = [
   'menu_view', 'menu_edit', 'orders_view', 'orders_edit', 'kitchen',
   'delivery', 'zones_edit', 'stats_view', 'promo_edit', 'reviews_moderate',
-  'settings_edit', 'staff_manage', 'logs_view'
+  'settings_edit', 'staff_manage', 'logs_view', 'kkt_manage'
 ];
 
 const ROLE_DEFAULTS = {
@@ -13,19 +13,19 @@ const ROLE_DEFAULTS = {
     menu_view: true, menu_edit: false, orders_view: true, orders_edit: true,
     kitchen: true, delivery: true, zones_edit: true, stats_view: true,
     promo_edit: true, reviews_moderate: true, settings_edit: false,
-    staff_manage: false, logs_view: true
+    staff_manage: false, logs_view: true, kkt_manage: false
   },
   cook: {
     menu_view: true, menu_edit: false, orders_view: true, orders_edit: false,
     kitchen: true, delivery: false, zones_edit: false, stats_view: false,
     promo_edit: false, reviews_moderate: false, settings_edit: false,
-    staff_manage: false, logs_view: false
+    staff_manage: false, logs_view: false, kkt_manage: false
   },
   courier: {
     menu_view: false, menu_edit: false, orders_view: false, orders_edit: false,
     kitchen: false, delivery: true, zones_edit: false, stats_view: false,
     promo_edit: false, reviews_moderate: false, settings_edit: false,
-    staff_manage: false, logs_view: false
+    staff_manage: false, logs_view: false, kkt_manage: false
   }
 };
 
