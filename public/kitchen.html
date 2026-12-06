@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кухня — SmolRoll</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: var(--font); background: var(--bg); color: var(--ink); padding: 20px; }
+    .kitchen-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .kitchen-header h1 { margin: 0; color: var(--accent); font-family: var(--font-display); text-transform: uppercase; }
+    .auto-refresh { font-size: .85rem; color: var(--ink-faint); }
+    .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .order-card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--rl); padding: 16px; position: relative; }
+    .order-card.new { border-color: var(--accent); }
+    .order-card.preparing { border-color: var(--warn); }
+    .order-card.confirmed { border-color: var(--accent-ink); }
+    .order-card.overdue { border-color: #f44336; box-shadow: 0 0 0 2px rgba(244,67,54,.3); }
+    .order-number { font-size: 1.2rem; font-weight: 800; font-family: var(--font-display); margin-bottom: 8px; }
+    .order-customer { font-size: .9rem; color: var(--ink-soft); margin-bottom: 8px; }
+    .order-items { font-size: .85rem; color: var(--ink); margin-bottom: 12px; max-height: 120px; overflow-y: auto; }
+    .order-item { margin-bottom: 4px; }
+    .order-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .order-actions button { flex: 1; padding: 8px; border-radius: var(--r); border: none; font-weight: 700; cursor: pointer; font-size: .85rem; }
+    .btn-new { background: var(--accent); color: #090605; }
+    .btn-preparing { background: var(--warn); color: #30301f; }
+    .btn-delivering { background: var(--accent-ink); color: #090605; }
+    .btn-completed { background: var(--sage); color: #fff; }
+    .order-time { font-size: .75rem; color: var(--ink-faint); margin-top: 8px; }
+    .order-timer { font-weight: 800; }
+    .order-timer.late { color: #f44336; }
+    .order-addr { font-size: .8rem; color: var(--ink-faint); margin: 6px 0; }
+    .order-scheduled { font-size: .8rem; color: var(--accent); font-weight: 700; }
+    .empty { text-align: center; padding: 40px; color: var(--ink-faint); }
+    .login-wrap{max-width:360px;margin:80px auto;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+    .login-wrap input{width:100%;padding:11px;margin-bottom:10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg-alt);color:var(--ink);font:inherit}
+    .login-wrap button{width:100%;padding:12px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:700 1rem var(--font);cursor:pointer}
+    .login-error{color:#f87171;font-size:.85rem;min-height:1.3em}
+    .hidden{display:none!important}
+    .logout-btn{padding:8px 14px;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--ink-soft);cursor:pointer;font:inherit}
+    .sound-toggle{padding:8px 14px;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--ink-soft);cursor:pointer;font:inherit}
+    @media (max-width: 600px) { body { padding: 10px; } .orders-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="login-wrap" id="login-view">
+    <h1>🍳 Вход на кухню</h1>
+    <form id="login-form">
+      <input type="text" id="username" placeholder="Логин" value="admin" required>
+      <input type="password" id="password" placeholder="Пароль" required>
+      <button type="submit">Войти</button>
+      <p class="login-error" id="login-error"></p>
+    </form>
+  </div>
+
+  <div id="kitchen-view" class="hidden">
+    <div class="kitchen-header">
+      <h1>🍳 Кухня SmolRoll</h1>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="sound-toggle" id="sound-toggle" type="button">🔔 Звук: вкл</button>
+        <span class="auto-refresh">Автообновление каждые 10 сек · <span id="staff-name"></span></span>
+        <button class="logout-btn" id="logout" type="button">Выйти</button>
+      </div>
+    </div>
+    <div id="orders-container" class="orders-grid">
+      <div class="empty">Загрузка заказов…</div>
+    </div>
+  </div>
+
+  <script>
+    function money(n){ return new Intl.NumberFormat('ru-RU').format(n||0)+' ₽'; }
+    function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    const statusColor = {'new':'new','confirmed':'confirmed','preparing':'preparing'};
+    let knownIds = new Set();
+    let firstLoad = true;
+    let soundOn = true;
+    let audioCtx = null;
+    let pollTimer = null;
+
+    function beep(){
+      if(!soundOn) return;
+      try{
+        audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+        [0,0.25,0.5].forEach(function(t){
+          const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+          o.connect(g); g.connect(audioCtx.destination);
+          o.frequency.value=880; g.gain.value=0.12;
+          o.start(audioCtx.currentTime+t); o.stop(audioCtx.currentTime+t+0.18);
+        });
+      }catch(e){}
+    }
+
+    function elapsedMin(created){
+      const d=new Date(String(created).replace(' ','T'));
+      return Math.max(0, Math.floor((Date.now()-d.getTime())/60000));
+    }
+
+    async function api(path, opts={}){
+      const res=await fetch('/api'+path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})},credentials:'include'});
+      if(res.status===401){ showLogin(); throw new Error('Требуется вход'); }
+      const body=await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(body.error||('HTTP '+res.status));
+      return body;
+    }
+
+    function showLogin(){
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('kitchen-view').classList.add('hidden');
+      clearInterval(pollTimer);
+    }
+    function showKitchen(me){
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('kitchen-view').classList.remove('hidden');
+      document.getElementById('staff-name').textContent=me?me.username:'';
+      loadOrders();
+      clearInterval(pollTimer);
+      pollTimer=setInterval(loadOrders,10000);
+    }
+
+    async function loadOrders(){
+      try{
+        const orders=await api('/kitchen/orders');
+        const ids=new Set(orders.map(o=>o.id));
+        if(!firstLoad){
+          const fresh=orders.filter(o=>!knownIds.has(o.id)&&o.status==='new');
+          if(fresh.length) beep();
+        }
+        knownIds=ids; firstLoad=false;
+        const container=document.getElementById('orders-container');
+        if(!orders.length){ container.innerHTML='<div class="empty">Новых заказов нет</div>'; return; }
+        container.innerHTML=orders.map(o=>{
+          const itemsHtml=(o.items||[]).map(i=>'<div class="order-item">• '+esc(i.name_snapshot)+' ×'+i.quantity+'</div>').join('');
+          const total=(o.items||[]).reduce((s,i)=>s+i.price_at_order*i.quantity,0);
+          const mins=elapsedMin(o.created_at);
+          const late=mins>=25 && o.status!=='completed';
+          const details=[o.apartment&&'кв. '+o.apartment,o.entrance&&'под. '+o.entrance,o.floor&&'эт. '+o.floor,o.intercom&&'дом. '+o.intercom].filter(Boolean).join(', ');
+          return '<div class="order-card '+(statusColor[o.status]||'')+(late?' overdue':'')+'">'+
+            '<div class="order-number">#'+esc(o.order_number)+'</div>'+
+            '<div class="order-customer">'+esc(o.customer_name)+' · '+esc(o.customer_phone)+'</div>'+
+            '<div class="order-addr">'+(o.delivery_type==='pickup'?'Самовывоз':esc(o.delivery_address))+(details?' ('+esc(details)+')':'')+'</div>'+
+            (o.requested_delivery_at?'<div class="order-scheduled">Ко времени: '+esc(o.requested_delivery_at)+'</div>':'')+
+            (o.courier_comment?'<div class="order-addr">Курьеру: '+esc(o.courier_comment)+'</div>':'')+
+            (o.comment?'<div class="order-addr">Комментарий: '+esc(o.comment)+'</div>':'')+
+            '<div class="order-items">'+itemsHtml+'</div>'+
+            '<div style="font-weight:700;margin-bottom:8px">'+money(total)+'</div>'+
+            '<div class="order-actions">'+
+              (o.status==='new'?'<button class="btn-new" onclick="setStatus('+o.id+',\'confirmed\')">Подтвердить</button>':'')+
+              (o.status==='confirmed'?'<button class="btn-preparing" onclick="setStatus('+o.id+',\'preparing\')">В работу</button>':'')+
+              (o.status==='preparing'?'<button class="btn-delivering" onclick="setStatus('+o.id+',\'delivering\')">Доставляется</button>':'')+
+            '</div>'+
+            '<div class="order-time">'+new Date(String(o.created_at).replace(' ','T')).toLocaleString('ru-RU')+' · <span class="order-timer'+(late?' late':'')+'">'+mins+' мин</span></div>'+
+          '</div>';
+        }).join('');
+      }catch(e){ if(e.message!=='Требуется вход'){ console.error(e); document.getElementById('orders-container').innerHTML='<div class="empty">Ошибка загрузки: '+esc(e.message)+'</div>'; } }
+    }
+
+    window.setStatus=async function(id,status){
+      try{ await api('/kitchen/orders/'+id+'/status',{method:'POST',body:JSON.stringify({status})}); loadOrders(); }
+      catch(e){ alert(e.message||'Ошибка'); }
+    };
+
+    document.getElementById('login-form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      try{
+        await api('/admin/login',{method:'POST',body:JSON.stringify({username:document.getElementById('username').value,password:document.getElementById('password').value})});
+        const me=await api('/kitchen/me');
+        showKitchen(me);
+      }catch(err){ document.getElementById('login-error').textContent=err.message; }
+    });
+    document.getElementById('logout').addEventListener('click',async()=>{ try{await api('/admin/logout',{method:'POST'});}catch(e){} showLogin(); });
+    document.getElementById('sound-toggle').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'🔔 Звук: вкл':'🔕 Звук: выкл'; if(soundOn)beep(); });
+
+    api('/kitchen/me').then(showKitchen).catch(()=>showLogin());
+  </script>
+</body>
+</html>

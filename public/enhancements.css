@@ -1,0 +1,20 @@
+/* Метки блюд и стоп-лист */
+.menu-badges-wrap{position:absolute;bottom:6px;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
+.menu-badge{font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:6px;background:#1a1a1e;color:#fff;border:1px solid #3a3a3e;line-height:1.4}
+.menu-badge-hit{background:#EA540D;color:#fff;border-color:#EA540D}
+.menu-badge-new{background:#2a6;color:#fff;border-color:#2a6}
+.menu-badge-spicy{background:#c33;color:#fff;border-color:#c33}
+.menu-badge-veg{background:#4caf50;color:#fff;border-color:#4caf50}
+.menu-badge-out{background:#555;color:#fff;border-color:#555}
+.card-out-stock .ph{opacity:.4;filter:grayscale(.7)}
+.card-out-stock .card-actions .btn-secondary{opacity:.6;cursor:not-allowed}
+
+/* Пошаговое оформление заказа */
+.order-form fieldset.order-step{border:1px solid var(--line-strong,#3a3a3e);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--bg-alt,#141416)}
+.order-form fieldset.order-step legend{font-weight:700;color:var(--accent,#EA540D);padding:0 8px;font-size:.95rem}
+.order-form fieldset.order-step label{display:block;margin-bottom:8px;font-size:.9rem}
+.order-form .address-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.order-form .address-details label{margin-bottom:0}
+#order-nav button{flex:1}
+#order-nav{flex-wrap:wrap}
+@media(max-width:480px){.order-form .address-details{grid-template-columns:1fr 1fr}}

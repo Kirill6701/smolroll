@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.netlify/
+data/*.db
+data/*.db-*
+npm-debug.log*
+.DS_Store

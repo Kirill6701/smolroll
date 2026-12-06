@@ -1,0 +1,24 @@
+{
+  "name": "smolroll-site",
+  "version": "2.0.0",
+  "description": "SmolRoll — сайт доставки суши и пиццы с БД, админкой и API онлайн-касс",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "multer": "^1.4.5-lts.1"
+  },
+  "optionalDependencies": {
+    "libsql": "^0.5.29"
+  }
+}

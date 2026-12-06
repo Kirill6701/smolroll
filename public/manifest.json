@@ -1,0 +1,23 @@
+{
+  "name": "SmolRoll — доставка суши и пиццы",
+  "short_name": "SmolRoll",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b09",
+  "theme_color": "#ea540d",
+  "description": "Доставка суши и пиццы в Смоленске. Ленинский, Заднепровский, Промышленный районы.",
+  "icons": [
+    {
+      "src": "/assets/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

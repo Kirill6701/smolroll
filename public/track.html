@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отслеживание заказа — SmolRoll</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="legal.css">
+  <style>
+    .track-form{display:grid;gap:12px;max-width:520px;margin:0 auto 28px;padding:24px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface)}
+    .track-form label{display:grid;gap:6px;font-size:.85rem;font-weight:700;color:var(--text-soft)}
+    .track-form input{padding:12px 14px;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg-deep);color:var(--text);font:inherit}
+    .track-form button{padding:13px;border:0;border-radius:9px;background:var(--accent);color:#0b0d09;font:800 1rem var(--font);cursor:pointer}
+    .track-form button:hover{background:var(--accent-soft)}
+    .track-error{color:#ff9b78;font-weight:700;min-height:1.4em}
+    .track-result{max-width:640px;margin:0 auto}
+    .track-card{padding:24px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);margin-bottom:18px}
+    .track-status{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--acid);color:#10120e;font-weight:800;margin:10px 0}
+    .track-status.cancelled{background:#c33;color:#fff}
+    .track-status.completed{background:#4caf50;color:#fff}
+    .timeline{list-style:none;padding:0;margin:18px 0 0}
+    .timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line-strong);margin-left:8px}
+    .timeline li:last-child{border-left-color:transparent}
+    .timeline li::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+    .timeline time{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+    .track-meta{display:grid;gap:6px;color:var(--text-soft);font-size:.9rem;margin-top:12px}
+    .poll-note{color:var(--muted);font-size:.78rem;text-align:center}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/"><span class="brand-mark">S</span><span>SmolRoll<small>доставка суши и пиццы · Смоленск</small></span></a>
+      <a class="home-link" href="/">На главную →</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Заказ</p>
+      <h1>Отслеживание <span>заказа</span></h1>
+      <p class="lead">Введите номер заказа (например, SR261204-1234) и телефон, указанный при оформлении.</p>
+    </section>
+
+    <form class="track-form" id="track-form">
+      <label>Номер заказа<input id="track-number" required placeholder="SR261204-1234" autocomplete="off"></label>
+      <label>Телефон<input id="track-phone" type="tel" required placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+      <button type="submit">Найти заказ</button>
+      <p class="track-error" id="track-error" role="alert"></p>
+    </form>
+
+    <div class="track-result" id="track-result" hidden>
+      <div class="track-card">
+        <h2 id="track-order-number"></h2>
+        <span class="track-status" id="track-status"></span>
+        <div class="track-meta" id="track-meta"></div>
+        <ol class="timeline" id="track-timeline"></ol>
+      </div>
+      <p class="poll-note">Статус обновляется автоматически каждые 20 секунд.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="footer-brand" href="/">SmolRoll</a></div>
+      <nav class="footer-nav"><a href="privacy.html">Персональные данные</a><a href="offer.html">Оферта</a><a href="returns.html">Возврат</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var STATUS={new:'Новый',confirmed:'Подтверждён',preparing:'Готовится',delivering:'Доставляется',completed:'Завершён',cancelled:'Отменён'};
+      var current={number:null,phone:null,timer:null};
+      function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);});}
+      function fmt(s){if(!s)return'—';var d=new Date(String(s).replace(' ','T'));return isNaN(d)?s:d.toLocaleString('ru-RU');}
+      async function load(){
+        if(!current.number)return;
+        var err=document.getElementById('track-error');
+        try{
+          var res=await fetch('/api/orders/track/'+encodeURIComponent(current.number)+'?phone='+encodeURIComponent(current.phone),{cache:'no-store'});
+          var data=await res.json();
+          if(!res.ok){err.textContent=data.error||'Заказ не найден';document.getElementById('track-result').hidden=true;return;}
+          err.textContent='';
+          document.getElementById('track-result').hidden=false;
+          document.getElementById('track-order-number').textContent='Заказ '+data.order_number;
+          var st=document.getElementById('track-status');
+          st.textContent=STATUS[data.status]||data.status;
+          st.className='track-status '+data.status;
+          var meta='<div><strong>Способ получения:</strong> '+(data.delivery_type==='pickup'?'Самовывоз':'Доставка')+'</div>'+
+            '<div><strong>Оформлен:</strong> '+esc(fmt(data.created_at))+'</div>'+
+            (data.requested_delivery_at?'<div><strong>Ко времени:</strong> '+esc(fmt(data.requested_delivery_at))+'</div>':'')+
+            (!data.requested_delivery_at&&data.status!=='completed'&&data.status!=='cancelled'?'<div><strong>Ориентировочно:</strong> '+(data.estimated_min_minutes||45)+'–'+(data.estimated_max_minutes||75)+' мин</div>':'')+
+            '<div><strong>Сумма:</strong> '+new Intl.NumberFormat('ru-RU').format(data.total_amount||0)+' ₽</div>';
+          document.getElementById('track-meta').innerHTML=meta;
+          var history=data.history&&data.history.length?data.history:[{status:data.status,created_at:data.created_at,comment:''}];
+          document.getElementById('track-timeline').innerHTML=history.map(function(h){
+            return '<li><strong>'+esc(STATUS[h.status]||h.status)+'</strong>'+(h.comment?'<div>'+esc(h.comment)+'</div>':'')+'<time>'+esc(fmt(h.created_at))+'</time></li>';
+          }).join('');
+        }catch(e){err.textContent='Не удалось загрузить статус. Проверьте соединение.';}
+      }
+      document.getElementById('track-form').addEventListener('submit',function(e){
+        e.preventDefault();
+        current.number=document.getElementById('track-number').value.trim();
+        current.phone=document.getElementById('track-phone').value.trim();
+        clearInterval(current.timer);
+        load();
+        current.timer=setInterval(load,20000);
+      });
+      var params=new URLSearchParams(location.search);
+      if(params.get('order')){document.getElementById('track-number').value=params.get('order');}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1324 @@
+{
+  "source": "https://vk.ru/smolroll",
+  "source_note": "Публичная группа VK SmolRoll. Данные извлечены из описания, закреплённого поста, записей ленты и контактов. Меню в машиночитаемом виде в группе НЕ найдено; блюда публикуются картинками + мини-приложение. Ничего не выдумано; неподтверждённое помечено status=needs_verification.",
+  "retrieved_at": "2026-12-02",
+  "currency": "RUB",
+  "brand": {
+    "name": "SmolRoll",
+    "what": "доставка суши и пиццы",
+    "own_site_listed_in_vk": false,
+    "ordering_channels": {
+      "vk_mini_app": {
+        "name": "SMOLROLL",
+        "deep_link": null,
+        "fallback_url": "https://vk.ru/smolroll",
+        "note": "Мини-приложение внутри VK; прямая ссылка vk.ru/app… в публичной карточке НЕ найдена. Если не найдена — кнопка «Заказать в VK» на https://vk.ru/smolroll."
+      },
+      "telegram_bot": {
+        "url": "https://t.me/smolroll_bot",
+        "note": "подтверждено в VK"
+      },
+      "max_bot": {
+        "url": "https://max.ru/id671403022994_bot",
+        "note": "ссылка в VK; в комментариях есть жалобы, что ссылка Max устарела; НЕ единственный способ; уточнить. Посты также показывают усечённый max.ru/id67140302…"
+      },
+      "phone": {
+        "numbers": [
+          "+7 (4812) 56-55-35",
+          "54-30-30"
+        ],
+        "note": "в постах встречается распределение по адресам (см. contacts); уточнить, какой номер какой точке"
+      }
+    }
+  },
+  "contacts": {
+    "phone_primary": "+7 (4812) 56-55-35",
+    "phone_primary_tel": "+74812565535",
+    "phone_secondary": "54-30-30",
+    "phone_secondary_full_unknown": true,
+    "phone_secondary_note": "в описании/постах как 54-30-30; полный номер с кодом уточнить; в постах встречается привязка 54-30-30 → ул. Рыленкова, 77Б, а 56-55-35 → ул. Витебская, 27; привязку уточнить",
+    "addresses": [
+      {
+        "label": "Адрес 1",
+        "address": "г. Смоленск, д. Новые-Батеки, ул. Витебская, д. 27",
+        "order_phone_hint": "56-55-35",
+        "confirmed": true
+      },
+      {
+        "label": "Адрес 2",
+        "address": "Смоленск, ул. Рыленкова, д. 77Б",
+        "order_phone_hint": "54-30-30",
+        "confirmed": true
+      }
+    ],
+    "map": null,
+    "map_note": "ссылка на карту в публичной карточке VK не извлечена; не выдумываем"
+  },
+  "hours": {
+    "delivery": "ежедневно 11:00–22:00",
+    "pickup": "ежедневно 11:00–22:00",
+    "note": "показано в VK как «Закрыто·Откроется в 11:00» на момент просмотра; актуальность уточнить по телефону",
+    "status_verify": true
+  },
+  "free_additions": [
+    "соевый соус",
+    "васаби",
+    "имбирь",
+    "палочки"
+  ],
+  "preparation_note": "приготовление заказа начинается сразу после его приёма",
+  "categories": [
+    {
+      "id": "rolls",
+      "label": "Роллы",
+      "confirmed": true,
+      "note": "упоминаются в VK; конкретные позиции не извлечены"
+    },
+    {
+      "id": "sushi",
+      "label": "Суши",
+      "confirmed": true,
+      "note": "доставка суши; конкретные позиции не извлечены"
+    },
+    {
+      "id": "sets",
+      "label": "Сеты",
+      "confirmed": true,
+      "note": "сеты в акциях; полный состав не извлечён"
+    },
+    {
+      "id": "pizza",
+      "label": "Пицца",
+      "confirmed": true,
+      "note": "упоминается; конкретные позиции не извлечены"
+    },
+    {
+      "id": "extra",
+      "label": "Дополнительно",
+      "confirmed": false,
+      "note": "в VK не подтверждено; проверить меню мини-приложения"
+    },
+    {
+      "id": "drinks",
+      "label": "Напитки",
+      "confirmed": false,
+      "note": "в VK не подтверждено; проверить меню мини-приложения"
+    }
+  ],
+  "items": [
+    {
+      "name": "Запеченный маки-сет XL",
+      "category": null,
+      "price": 260,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-65.userapi.com/s/v1/ig2/mvBgh8yRgUDD0VUYYn90_u7PlP3ctKvaW2TS8XLZimdC0323uAl_hMCvusoP9TTO8yev_L6EFO8Jcf-yHDEmEVSO.jpg?background=ffffff&crop=235%2C0%2C798%2C960&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/zapechenny-maki-set-xl-218176335-17656443?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Маки",
+      "category": null,
+      "price": 380,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-51.userapi.com/s/v1/ig2/u8ICqY0lRh_bXPVpv1Rqurw82mf6fSstaTwWkfq_92RXxwWiqqNsLfNf5FQcCCGewOOzxhEzs23OqmtxKuhRsFWy.jpg?background=ffffff&crop=110%2C170%2C868%2C1039&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/maki-218176335-17645577?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "maki"
+    },
+    {
+      "name": "Золотистый дуэт",
+      "category": null,
+      "price": 1270,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-67.userapi.com/s/v1/ig2/GqML4V50QwP-_9AqZEEN01wRFL3-SCt9jBXX0ZzflYkKG3Ks2wQkFUIqDWrx4JfnOzV1YHdOq7aS7JLu6eEQVqkD1iMnVQ.jpg?background=ffffff&crop=104%2C0%2C1044%2C1254&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/zolotisty-duet-218176335-17645557?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Ямми",
+      "category": null,
+      "price": 650,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-83.userapi.com/s/v1/ig2/wp2doihkisKXAN6AffTqkzQTUYBNDGWl2lD3429FWuNy4l29w1VZeGiAhe4h75nKXzCgiFJe1x34ow5KLMbbQeQNNCuxiA.jpg?background=ffffff&crop=240%2C0%2C798%2C960&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/yammi-218176335-17645540?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Карбонара",
+      "category": null,
+      "price": 380,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-49.userapi.com/s/v1/ig2/evAV9k9WbWPO8nbvdHa5Z_f87qUiyjev70Z19oTRO-iEqFbFIjWcI3dumQcab5IzQnlkcUB-JEKkwHMBgQkR8y4d.jpg?background=ffffff&crop=104%2C0%2C1044%2C1254&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/karbonara-218176335-17645537?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "pizza"
+    },
+    {
+      "name": "Радуга",
+      "category": null,
+      "price": 420,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-6.userapi.com/s/v1/ig2/5mQ5k7mAD76v85zaP_OKdF19ZUkv9tlMtlFQ6gPf3iUp_g0mKTf23xmA2jO1dyek2fZeVwmrrBtUr6EfRLOnBJBxxqD8aw.jpg?background=ffffff&crop=185%2C0%2C888%2C1067&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/raduga-218176335-17645500?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Чикаго",
+      "category": null,
+      "price": 1350,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-77.userapi.com/s/v1/ig2/Dd3SqxQ38OGvv2SYaJ7wZFQ4Ty1IlDmFKhas4U7t50LJ8hYTWw9XwUvhwSt-GkSW0y5bW4dHwkVRfpDKi30EWMVr.jpg?background=ffffff&crop=195%2C0%2C888%2C1065&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/chikago-218176335-17645495?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Фудзияма",
+      "category": null,
+      "price": 1350,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.userapi.com/s/v1/ig2/ryTeb2WF0wRgbhoSqGICfjqBVF0o6E5VDYaArRYWePIqKDwAK-oC5s5cGdd5XRa1-mikMNIoTxphR5IernPBj5RaR7-8RA.jpg?background=ffffff&crop=240%2C0%2C798%2C960&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/fudziama-218176335-17645466?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Киота",
+      "category": null,
+      "price": 370,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-8.userapi.com/s/v1/ig2/erP-7XLxJ0HDw8iZg1CaZ5wyB_N8vIbO8aPZi9ZI8Xv_9jAH3qhNVCzOL7O8YdReRJ9qclfvyfvNds7zBTZkxBHj.jpg?background=ffffff&crop=235%2C0%2C798%2C960&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kiota-218176335-17645462?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Бангкок",
+      "category": null,
+      "price": 330,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-82.userapi.com/s/v1/ig2/ERc15Lo_DfS5P9zJvAyqwzrpFmnY2vAnCTMka9ECOxBlzZ6JzvmYT9UiN_2YiWq7iscQX82SKej_3L_rGXQ6h6xsluY0aA.jpg?background=ffffff&crop=110%2C170%2C868%2C1039&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/bangkok-218176335-17645372?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Нептун",
+      "category": null,
+      "price": 390,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-61.userapi.com/s/v1/ig2/QULhEfV01-WhEtp9SqdAW-j3ZIyP45j12YLP4BGODPQSLN0tWBY7tREZEpROvnYF39LtitzTXt3FUMpT9ubeGi-M.jpg?background=ffffff&crop=110%2C170%2C868%2C1039&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/neptun-218176335-17645340?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Хоккайдо",
+      "category": null,
+      "price": 370,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-53.userapi.com/s/v1/ig2/42fJ1tOsN8GY0tGHn9-5TsgADcsoryesmldqF9j-tHlBI5031t7AkT4TN0jBO4-Tq3R7owBC6T2yisrduZy8WzP_.jpg?background=ffffff&crop=110%2C170%2C868%2C1039&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/khokkaydo-218176335-17645323?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Агиро",
+      "category": null,
+      "price": 1250,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-64.userapi.com/s/v1/ig2/P9FpoXJhK8woKnIZI5D2zH1TVvOMXpSX9A8f7kCPVpUhDiLOul6I8DvhgjSDCpUmTCeAdpIRe-rFLfz0_HPdJwj1OKR4cw.jpg?background=ffffff&crop=110%2C170%2C868%2C1039&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/agiro-218176335-17645299?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Маки сет XL",
+      "category": null,
+      "price": 430,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.userapi.com/s/v1/ig2/A7LqiIzOP7EuPHOsB4lfKCtTJpHqk9ereUTN_Y7MbOdRdNihVZN9sUy8-ludpHQDcW_eka_NOOE0e2C8G5wACJc9.jpg?background=ffffff&crop=210%2C0%2C952%2C1144&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/maki-set-xl-218176335-17638235?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "maki"
+    },
+    {
+      "name": "Паста карбонара",
+      "category": null,
+      "price": 400,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-8.userapi.com/s/v1/ig2/f031GtUi5YWu18C_xulNno0U6HZSTErhXFJZalaoYwA5qDvCfSSaFZix7jdjQkXiodeB9XnyLk7RdFbBheh-pYxj.jpg?background=ffffff&crop=104%2C0%2C1044%2C1254&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/pasta-karbonara-218176335-17567228?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "wok"
+    },
+    {
+      "name": "Паста ветчина грибы",
+      "category": null,
+      "price": 440,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-54.userapi.com/s/v1/ig2/8V0P_Hq-qP7BJ8LmHQ1gFz8he0_fwUTy4jlL-G6k1JQZSKmDT7MbxH4HX54Db9UuJaU-LyqOmIEYQUosrkFlhOqT.jpg?background=ffffff&crop=104%2C0%2C1044%2C1254&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/pasta-vetchina-griby-218176335-17567218?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "wok"
+    },
+    {
+      "name": "Паста том ям",
+      "category": null,
+      "price": 730,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.userapi.com/s/v1/ig2/FRGeqyX0ji-doP5a9fHdZIKykIheuRxblEBZlbNORkmcFLb4SxWFZN-EqI-udcXAnMtNgG74O60lfsrRsKt125bvweeJrQ.jpg?background=ffffff&crop=104%2C0%2C1044%2C1254&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/pasta-tom-yam-218176335-17567205?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "wok"
+    },
+    {
+      "name": "Сицилия",
+      "category": null,
+      "price": 650,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.userapi.com/s/v1/ig2/EFQB_NpKdfERlnrPGLdpBdG8hGaC_mOFRALDg9Ihe5V_AEROwKL8bkaPlP1o_uIRZxqCZXDQqJCs5p9xm333Vq-I.jpg?background=ffffff&crop=272%2C0%2C905%2C1086&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sitsilia-218176335-17558757?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Карбонара",
+      "category": null,
+      "price": 150,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-49.userapi.com/s/v1/ig2/evAV9k9WbWPO8nbvdHa5Z_f87qUiyjev70Z19oTRO-iEqFbFIjWcI3dumQcab5IzQnlkcUB-JEKkwHMBgQkR8y4d.jpg?background=ffffff&crop=104%2C0%2C1044%2C1254&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/karbonara-218176335-17645537?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "pizza"
+    },
+    {
+      "name": "Хрустящий краб",
+      "category": null,
+      "price": 180,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-6.userapi.com/s/v1/ig2/e8H79tm2j_FCsKWkyRsyfnpBi9w9IH7tnw_utn3jfwMQSMOcRaDWDmiGNRx1INLlziR15zv7irfJgbk5imS5XfEe.jpg?background=ffffff&crop=93%2C0%2C395%2C475&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/khrustyaschiy-krab-218176335-17393680?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Шарики моцарелла",
+      "category": null,
+      "price": 170,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-55.userapi.com/s/v1/ig2/A6Xn_puLKf7y2aKhEMLoplL8rz45npi-uV8PkHM19wDQWE_bgjUKiMffo_ES4VP_3WNCxx_kCY3hOvhzXVUu2mKp.jpg?background=ffffff&crop=61%2C0%2C410%2C493&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/shariki-motsarella-218176335-17393674?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Стрипсы куриные",
+      "category": null,
+      "price": 370,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-39.userapi.com/s/v1/ig2/Ex_7YYuxq8JDvKmJjwxhiXIc8ZJNxCklWaauhpAnp_81A92V8PMRHb5NsZmc2zrUF1Uw_0Mwh-2fbiiD8D3t52NE.jpg?background=ffffff&crop=142%2C0%2C336%2C404&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/stripsy-kurinye-218176335-17393660?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Триумф",
+      "category": null,
+      "price": 390,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-85.userapi.com/s/v1/ig2/okj0F1Y8ItBHWgLxM38iBZsDep6ZWGTqYs49vK9XNfwuM503qiQ8p_r2XspPA0nryKGpm52U58UF2zAUzTeE5EDI.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/triumf-218176335-15618114?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Фаворит",
+      "category": null,
+      "price": 420,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-4.userapi.com/s/v1/ig2/oGjhm14TUUYChVOWhherQzsbLJPKfUF-zc5WqM876nj529fsCMzwC0qyIfbcaVfWp3KyJczBJXWZg8FEddvXzBaiMfZcDA.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/favorit-218176335-15617960?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Токио",
+      "category": null,
+      "price": 440,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-72.vkuserphoto.ru/s/v1/ig2/R3cyNrNRDYdbCMJfTALjL6lwNmamNztus8E2k7HLrKF9ELgtRztDtDkHic3DbWhOA3GZe33xsprWrmbC3LG4SSEM.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/tokio-218176335-15617955?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Сенсей",
+      "category": null,
+      "price": 380,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/YccMTvv7hx2LhZVP_3M_v0DUQysGfdg_QrBwMtBjcYnrJZX9bemRWQQ_JCINq-NeGYOkT9_7SGr5RG9ytkjDcLN-.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sensey-218176335-15617952?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Снежная креветка",
+      "category": null,
+      "price": 480,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-15.vkuserphoto.ru/s/v1/ig2/wD-asLy_HnioNuWsEpv6KagCVCDmsEtiAb2k1QNnxT0MYQWCOooAVY8K7rg3VzbTgPSaPKJ3q9I7vxGTTBQZHdxx.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/snezhnaya-krevetka-218176335-15617947?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Ролл Айс",
+      "category": null,
+      "price": 2250,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-72.vkuserphoto.ru/s/v1/ig2/4wUbzo3MR9_XmY5PgBr10xAZkOPFcg4_3ho-t9hgjCvjz1uwwZpsA5yRi4-ZH4BTZVd-XE6jVfAqY4wB4_Sba5xY.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/roll-ays-218176335-15617945?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "fried"
+    },
+    {
+      "name": "Гармония",
+      "category": null,
+      "price": 1450,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-68.vkuserphoto.ru/s/v1/ig2/u0SL8fMckTPQ7V5UO5KEQjnMPigFs3yFBstTTLvc29IGPHIxiFdC27M4qOJorKplFZQuQ2BcLdlFKInn8aa75edFwdm4aA.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/garmonia-218176335-15617924?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Люкс",
+      "category": null,
+      "price": 410,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-80.vkuserphoto.ru/s/v1/ig2/2EYmt4Va6WoSGK8js72rbxvxTE8kFfF7v3FaD8kO1j4EKiJjaBRvghgYVp2PxiEdTxqmUg1v3mZutPuErLUpXlIF.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/lyux-218176335-15617913?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Темпура чиз",
+      "category": null,
+      "price": 395,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/04Qy3TY--z5MaVBNnvvSAnK9mCrmn0mWu7x6h-eMgOUajURFiYsB7Pn1gjgBqLQJVehbL3heUztioh1oKLsAMrQ_.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/tempura-chiz-218176335-13934623?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "fried"
+    },
+    {
+      "name": "Эверест",
+      "category": null,
+      "price": 430,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-7.vkuserphoto.ru/s/v1/ig2/iFgKGiNb9ZkkxhvJhTdLgq-7KGPN5MxDNtQ1ILgQFm6Yku28MEx12ttnZ01Nxc75fGI0y8IM1oEflhBomICMxKD5.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/everest-218176335-13934612?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Эби люкс",
+      "category": null,
+      "price": 1100,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-56.vkuserphoto.ru/s/v1/ig2/gETanvOX64e-HgAnzDaQkDC7D6PRwJkIqtu0HfgYMNMe82fJD3kTg_J-oF9wG1dj_o7cbKEWTSlVqiQqZlSoCgZIYxMQfQ.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/ebi-lyux-218176335-13934610?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Оригами",
+      "category": null,
+      "price": 2900,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-68.vkuserphoto.ru/s/v1/ig2/dt-1mHP8WCOu70t0P7U5SOegp_Nhs0QG2bzqYlU1erwWVlSnJCTVzQUdrVl8T3BKWT524UaB4VnPTVDB8UfdStTq.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/origami-218176335-13934577?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Ассорти",
+      "category": null,
+      "price": 660,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/mEOHQX-Hf4jD2d97I8bYw9BEx9r4gNrVJ_h4Z5pKZgwJi1t80Fq3s_M8YCjt-2aQHyUMSajD6RVtrqVjtVGIFOIZ.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/assorti-218176335-13934564?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Гавайская",
+      "category": null,
+      "price": 250,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-2.vkuserphoto.ru/s/v1/ig2/I7SYQmg8lnETRQIGqNShuzyMXmSsYEbwL9uOOh8qN59K6RvWic-DxHLTGPpFd3nEym65lv2TFB_lTGeFKwI4ifVMkJkV7g.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/gavayskaya-218176335-13666080?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "pizza"
+    },
+    {
+      "name": "Закуска по деревенски",
+      "category": null,
+      "price": 165,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-56.vkuserphoto.ru/s/v1/ig2/6jun_Fok5xYtENDLvlZZTgp6QFyOc30QmUWwnbypbiykvwk-bbxOgSSiLTkBOx9wgUw10MWt-FRiemSFPI9dH8YIwi9-4Q.jpg?background=ffffff&crop=0%2C80%2C1200%2C1440&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/zakuska-po-derevenski-218176335-13666004?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Сырные палочки",
+      "category": null,
+      "price": 1550,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-64.vkuserphoto.ru/s/v1/ig2/DntqRd8bDmjShuHP_PCOBvNbCtBVwCYvFhrnE0VmgK3ifqaHdSUKWAnKXY-bPKTRlHwZq-WgXwxVYHr4M7AQQu_b.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/syrnye-palochki-218176335-13665822?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Сет Запеченая калифорния",
+      "category": null,
+      "price": 420,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-85.vkuserphoto.ru/s/v1/ig2/YRkrJjy9uEoYjLrPUl-p4WHRt7ONR4S_jjEqCNGY75VIAC9nO_QYWKKHddMM8J7YINovIhrV_e7pdjRt1w01O015.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/set-zapechenaya-kalifornia-218176335-13665703?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Калифорния с угрем запеченая",
+      "category": null,
+      "price": 430,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-37.vkuserphoto.ru/s/v1/ig2/P2T2srFGziX1Qdm8raGgfZazHnCE61FPLyggjvZpcqG_kA_8isji-cYJdJVTMZJitbGiSNe23aZOAsKz3tu2uGoK.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kalifornia-s-ugrem-zapechenaya-218176335-13665687?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Калифорния с лососем запеченая",
+      "category": null,
+      "price": 430,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-64.vkuserphoto.ru/s/v1/ig2/3c6tyqbXqIIpR6-3dTSFLc-DgNgsMW15Or2I98n-0B1ALNb40c4Tx-UH8ubSI7viZH2ciA29iaY3I3azphN5UnFM.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kalifornia-s-lososem-zapechenaya-218176335-13665678?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Калифорния с лососем запеченая",
+      "category": null,
+      "price": 415,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-64.vkuserphoto.ru/s/v1/ig2/3c6tyqbXqIIpR6-3dTSFLc-DgNgsMW15Or2I98n-0B1ALNb40c4Tx-UH8ubSI7viZH2ciA29iaY3I3azphN5UnFM.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kalifornia-s-lososem-zapechenaya-218176335-13665678?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Калифорния с крабом запеченая",
+      "category": null,
+      "price": 690,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-4.vkuserphoto.ru/s/v1/ig2/-4misBnVl9o0w9eH9NQR5RznGpisOjZyNrdunVmiguUGKW6mv-UM93hZ-ETMmGso_gBFjGJ6VeZnp1OPfHiHYTMCfzY6vg.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kalifornia-s-krabom-zapechenaya-218176335-13665644?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Бургер",
+      "category": null,
+      "price": 650,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-2.vkuserphoto.ru/s/v1/ig2/cCA9ho3cuLLguvGgVcaTcYDbzZMIorldaLyU3jbWc15y9R8rdcCHcBKJ_7qCvkog_HjN1kl0TGWYsruv66WksNeQj-V8rQ.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/burger-218176335-13199943?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Мехико",
+      "category": null,
+      "price": 790,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-50.vkuserphoto.ru/s/v1/ig2/p4RmeWwkav2ykEBUKrmCrcYKK1fMXpQ7jS3eDtn_GxMpaygN2NTjebwD5KVoPPsHpNUylt-EAIo5RCZ-aOEAPTwX.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/mekhiko-218176335-13199941?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Морская",
+      "category": null,
+      "price": 1100,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-50.vkuserphoto.ru/s/v1/ig2/OREtI-K1zfslRB7ltrhS8WPwgwUaPWeKdvnjI3g8_EBd4yfuH995jBto7P4OHm4mt22uy_dJ6bbBZN14gVhFBJmMycoHEg.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/morskaya-218176335-13199939?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "3 хита",
+      "category": null,
+      "price": 425,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/bAop5wxnq9YLPtM2t2-jwLvb8kDWeV5ZlhYLA0LOT39t7w1JVr1VUFBeJ0uWqK-D-0OuS_saKU8Lqks_XX_8KxGC.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/3-khita-218176335-12705220?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Фуджи",
+      "category": null,
+      "price": 980,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-50.vkuserphoto.ru/s/v1/ig2/gP0HJdjbH0zGLNDT2QN8lyRukkO32udchG0R3uSEB-pQmZqfF2cylPQz_QJUorH7b_xxmETM4gSergsTo4ly965GjkV33w.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/fudzhi-218176335-12705218?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Фантазия",
+      "category": null,
+      "price": 330,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.vkuserphoto.ru/s/v1/ig2/yGMC4erfx0yeIc8eaktIOe1evY0uVvOjDNfc8u1mZuw3jSjpJMLYuvlIHUvwWxGNe6xTLAG8wPcvxIe6xpxFXvQh.jpg?background=ffffff&crop=63%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/fantazia-218176335-12486965?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Сакура",
+      "category": null,
+      "price": 330,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-2.vkuserphoto.ru/s/v1/ig2/T0wETMZRxR8shniVlcLMCZQr88cPbIgb85JiK_BqZdF1F5hiq-VXTzXCU2ykW-hhDs0skabHGS5ZQy2Y6JUbde4fqnb-0Q.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sakura-218176335-12486964?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Весенний",
+      "category": null,
+      "price": 385,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/7EkuK8EoWzxyGBMEQ_f_xMwQBCFR9atlI6uP_UQjCkEwi-diCPe-oPEL7IhlAcbQSl0JI5wIFPVxS7e_7YMTMErT43LlRw.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/vesenny-218176335-12486963?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Фламинго",
+      "category": null,
+      "price": 1050,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-37.vkuserphoto.ru/s/v1/ig2/oLy-nyAsFl3ecOvO5znjKRBXvHV7Ee2dqiI4h-u1RkvVGNnhpBIGzXxZEXlcGuVWbh15YEf9BISWBJ91UnQXEohu.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/flamingo-218176335-12486962?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Темпура хот",
+      "category": null,
+      "price": 415,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-47.vkuserphoto.ru/s/v1/ig2/CnTSef8K6Bq_xG81HX_BkXNDgy25wYMnAlCvfDcVBYQKJqRAJU2irgRYcTGOKrR_F_NYzpo89UhVAVcUisNqNiAZWh83Bg.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/tempura-khot-218176335-12452368?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "fried"
+    },
+    {
+      "name": "Харакири",
+      "category": null,
+      "price": 4600,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-70.vkuserphoto.ru/s/v1/ig2/2xnqMBLQQrXq2vLM9jSTivfPPeSWGMKdyGhLaZEZldIocC43OcLXLk6aY_LVCcrFpn2_uRWzjZqEvx4ClYE08CbEABqoKQ.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kharakiri-218176335-12452364?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Комбо для большой компании",
+      "category": null,
+      "price": 650,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-40.vkuserphoto.ru/s/v1/ig2/CMRRMD1zGfGsAcII5rrY3cNDiudiYk0YSHdqQtQgXBxdrQNhcNOm1-W5cqkU3v-Y_MghUq1Qx1twXF51ryABOk8L3vcjYA.jpg?background=ffffff&crop=191%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kombo-dlya-bolshoy-kompanii-218176335-12403816?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Ветчина-грибы",
+      "category": null,
+      "price": 690,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-37.vkuserphoto.ru/s/v1/ig2/0wK52jsPEH_iEepF3-ndQToHdnUg7atCJfQw_XAXeQZcFdHkEyI0ZQ6ofizjRXzRkX0pZct7sdVSW-FrNU9DT5qc.jpg?background=ffffff&crop=43%2C0%2C873%2C1048&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/vetchina-griby-218176335-12364544?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "4 сезона",
+      "category": null,
+      "price": 1440,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-63.vkuserphoto.ru/s/v1/ig2/ONaSSEzJkkod_7fz5mVA8a4jqppdfDIDizHgLqQuAr9U-V9eK7--I-U570ThRq6jsYr_Qb9oVpbkmOqVXubuy3oN.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/4-sezona-218176335-12364543?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "pizza"
+    },
+    {
+      "name": "Гурман",
+      "category": null,
+      "price": 180,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.vkuserphoto.ru/s/v1/ig2/NUttgGYdfwVCagGZC2Fbahrwqon0AArzQkLaFDXwD7w0Bl8VlD30rcsfoFQq2jzdG0HetKgO-5UVAhvyPVIGWc52TfEsfQ.jpg?background=ffffff&crop=130%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/gurman-218176335-12306069?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Запеченные маки с огурцом",
+      "category": null,
+      "price": 275,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/0N1auBpTQ5a9dagAmo4avVPvKzY7FF-Xd-IrRliEpessV1PXy5mPbxU9URHl2hmHpDOLhAQIoOtEx20zftAAPYfV.jpg?background=ffffff&crop=225%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/zapechennye-maki-s-ogurtsom-218176335-12280143?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Запеченные маки",
+      "category": null,
+      "price": 370,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/DRNX0UAamxFWbPpOAVCtyxTWV0i7cWate8DOp8q11oZTmmP9DE-CMRFLkRdb59wDdLlth2fmqQ-j2YtGjND19HIF.jpg?background=ffffff&crop=77%2C141%2C970%2C1164&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/zapechennye-maki-218176335-12280141?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Саймон",
+      "category": null,
+      "price": 355,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-45.vkuserphoto.ru/s/v1/ig2/hc8_nQi1wUlB9V8NtrUB0xCnGimZOHGorwa-oMnEUceyhyGItr3_x8BRyqkNbdLQgPgjrUCv2QIfV_WlettrbzUu.jpg?background=ffffff&crop=225%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/saymon-218176335-12280121?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Драгон",
+      "category": null,
+      "price": 435,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-70.vkuserphoto.ru/s/v1/ig2/6FuueYtFZrp50JHr2aJU7wN1Kv2kMbn8PNe287NFUqhFm4BCsN-BZ03JuAKr6P7pBZr1gMAhNPLP-c01cNnZYhE-.jpg?background=ffffff&crop=225%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/dragon-218176335-12280120?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Остряк",
+      "category": null,
+      "price": 449,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/glkbB1YKuRxH455oUgRq5o_hugss_X0wPi2URCipZbDXYvL7TzkuNRdC3Jh2g7Wi6HX4g4XADG9WHV7H2dnVgc5r.jpg?background=ffffff&crop=225%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/ostryak-218176335-12280119?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "�?нь-Янь",
+      "category": null,
+      "price": 1430,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification"
+    },
+    {
+      "name": "Комбо для двоих",
+      "category": null,
+      "price": 345,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-45.vkuserphoto.ru/s/v1/ig2/ToCHMRtjlPtK2OwTqeWeZtch75WDXLvaPYCGADlY13F4LgpKo158Ny1yz_NxqOgjqyk4oLhxhJBHImfrAzf4G1dz.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kombo-dlya-dvoikh-218176335-12280109?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Креветки темпура",
+      "category": null,
+      "price": 3630,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/BW1Owb-dVil2YgCWoCFyegY-nGxC1BXmZZVXLP7NAYMthWn1GaEUi-Ya7ivWTvaBiGfexuT87Ci0heTlWpqcDTC3.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/krevetki-tempura-218176335-11672285?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Большая вечеринка",
+      "category": null,
+      "price": 439,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-87.vkuserphoto.ru/s/v1/ig2/R6yb8q21RZ1l9K6PykvDpFb0bUzEbBl39X5ey0cl3dL-09ARSP4NsPY5eFuUyU4bf2NxHdSQzzlHlwrGyHKF_QEL.jpg?background=ffffff&crop=83%2C0%2C833%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/bolshaya-vecherinka-218176335-12280114?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Хикари",
+      "category": null,
+      "price": 385,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/MRN2osvnm7vz6Llo6G6c3Y37-AyuflS-dDFaavbTIrrwAM03IAY-A6b0myH6F6m4kT2m7_uyIp9yAmvM-gGnnJwE.jpg?background=ffffff&crop=120%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/khikari-218176335-11672246?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Грин ролл",
+      "category": null,
+      "price": 345,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/_xzZaGr_6CdVfEZXiDiZq4ZdD0B3IglSL5QO1Ek5GgeCx7FiZxSQFb3TVX0_pAojP78j3d2mRJRb_uy2knbYOpyT9iBABg.jpg?background=ffffff&crop=135%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/grin-roll-218176335-11672236?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Ролл с беконом",
+      "category": null,
+      "price": 365,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/LpSpwkYO-6ZZFSl9Pzo_ZJAn4V4N7nbAdzoZcQ1NiWE0u3QI-JB2wz4ZZtvWMqblo0F70h4O6aV90FziJLsN8nQ0.jpg?background=ffffff&crop=175%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/roll-s-bekonom-218176335-11672217?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Гамбургер",
+      "category": null,
+      "price": 1260,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-51.vkuserphoto.ru/s/v1/ig2/Vt7aYE-YuCkRwMQe3EgRgrNuMvlO9jCx5UgIjcrJdnJGRAZ5SsfR3OT6RBqtseicgCOwvZaoEM4BF9LkxgTKlBNU.jpg?background=ffffff&crop=225%2C0%2C710%2C853&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/gamburger-218176335-11671995?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Филадельфия",
+      "category": null,
+      "price": 439,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/qH6JdS5bbBtSrQh86M23fpPMiQiMfig5_fBt-7vd5wQs1IVp2ReA4bFm6Tql-u7L7Rc7n8LhYLs-s5dFYLU008pu3Tq7Vw.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/filadelfia-218176335-11374872?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "holodnie"
+    },
+    {
+      "name": "Запеченная филадельфия",
+      "category": null,
+      "price": 469,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-68.vkuserphoto.ru/s/v1/ig2/kMSmEKf3ZgJms4Ax-Xm2leQry-BlruFzOS3ul_NCabbnwBeIKCUIKOyRx-i8xzZ4mJQB8-DP3hQcq1qSDb-JbNR4.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/zapechennaya-filadelfia-218176335-11374829?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Филадельфия с креветкой",
+      "category": null,
+      "price": 380,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/ZH1QNqJ5pt3CJcnxY7073r2TUTtaF_VnlSIUL1HRwUcsll9EVXH9VZEgzBTNS5LqwxNYBpO3NKAMTEsGzSEtcpMivnqvzQ.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/filadelfia-s-krevetkoy-218176335-11374817?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "zapech"
+    },
+    {
+      "name": "Удон с курицей",
+      "category": null,
+      "price": 79,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-45.vkuserphoto.ru/s/v1/ig2/gIqNr4_pZGJk7LapakaBEslpJeLxJcLXlwQ0UuJ8jeaTchw0TOPOm_0S7eWjGHtZ_0WAgj5QsV4wBPieTLydwOIbgownzg.jpg?background=ffffff&crop=259%2C0%2C834%2C1000&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/udon-s-kuritsey-218176335-10752535?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "wok"
+    },
+    {
+      "name": "Соус ореховый",
+      "category": null,
+      "price": 40,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-71.vkuserphoto.ru/s/v1/ig2/bfPdGuOWzxV7SdVcMrhugQaVZZFbw5i3rFx_k0bzGaGv3ATbaKU0aW_BhalBbF2e2hWhZiIHQbDLNeWffeuJyGGc.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sous-orekhovy-218176335-10752504?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sauces"
+    },
+    {
+      "name": "Соус соевый",
+      "category": null,
+      "price": 385,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-87.vkuserphoto.ru/s/v1/ig2/wXxCXbEolZBrstiAX9SHKqsVT8tG9tBDtOOkljdLTMsd3kFoafmQNvSfSQP4N3RaMxN3_lscmVUQ56iVRw4P9aCY.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sous-soevy-218176335-10752502?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sauces"
+    },
+    {
+      "name": "Поке с курицей",
+      "category": null,
+      "price": 160,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/T613Tm9ua9VQUJ0NP9sWWyXG37tKtEi7nrvmKHzhRCAR446wsCEuLSaAyOjvU7nt-yu5t6ldDXqynwDsmApjKBby.jpg?background=ffffff&crop=0%2C64%2C960%2C1152&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/poke-s-kuritsey-218176335-10752498?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "poke"
+    },
+    {
+      "name": "Куриные наггетсы",
+      "category": null,
+      "price": 115,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-6.vkuserphoto.ru/s/v1/ig2/wrwQ9YcxF11YJJUN5Nu52JA21ag0Cz340fyzGgEYRmb_L0pqhQTe_9upaoyI0PCobsxX9lFLCM-BPqwV5UJvntFeZnicpg.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kurinye-naggetsy-218176335-10752458?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Луковые кольца",
+      "category": null,
+      "price": 180,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-81.vkuserphoto.ru/s/v1/ig2/Pzx9diZ7m1c6c26-xBwo72DHGytUlQFaPWpA8pFTdJk0k4K-ExthGZYGmwcFcvUfzwLFaSzO3ek4R2ep4oH916NdcxAf7A.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/lukovye-koltsa-218176335-10752456?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Куриные крылышки",
+      "category": null,
+      "price": 495,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-80.vkuserphoto.ru/s/v1/ig2/G9wGt4gBNezdxSRbC0DIQ3UehIzsn2RsUTyvFkUtbbu3h4hTe47JtTPR0au3SOrVWxcgJhoI0FmFujiJLWLFNxA6.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kurinye-krylyshki-218176335-10752454?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Комбо-набор",
+      "category": null,
+      "price": 135,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-66.vkuserphoto.ru/s/v1/ig2/oIkmfhy6DytQUvVEZK1DaDYCN2lnYABHcfiqoE74Yde2_XGJrOxuiWXEwqF4p-sHGBc9J4Acd9Gjzrc6_Mzmw6R2.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kombo-nabor-218176335-10752451?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Картофель фри",
+      "category": null,
+      "price": 25,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/CWV9nqMSz9Kb0IPl4K3Svtb_mrJuDCOEn8KM2ETAhFsAU2bb9uybNi6OtB3WCJWNognviYKKXGPjPjfwULDBGJlZ.jpg?background=ffffff&crop=49%2C0%2C499%2C600&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kartofel-fri-218176335-10752448?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Васаби",
+      "category": null,
+      "price": 25,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/5cyzInzaWzaajF8sooPY3pic-KtHJUlVZYdwyLW7b7QLjl7uLcxYH9qq1CKDu3c1v3EAskv9NQSaUSPO-QlwlUsbNS7i0w.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/vasabi-218176335-10752447?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "free"
+    },
+    {
+      "name": "�?мбирь",
+      "category": null,
+      "price": 149,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification"
+    },
+    {
+      "name": "Суши с лососем",
+      "category": null,
+      "price": 149,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-64.vkuserphoto.ru/s/v1/ig2/zj6h_RkZUgyc1mV6itKcaPiA19yvyboLhG14DO5KLNq3laKvakIZdLbz_ZceQuvs8CvLNo4D5xi3_yh3rGYEBtDg.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sushi-s-lososem-218176335-10752437?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sushi"
+    },
+    {
+      "name": "Суши с угрём",
+      "category": null,
+      "price": 149,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-4.vkuserphoto.ru/s/v1/ig2/9AQo64oRT7W9j7cZtZN6t4bhbIthlTgI0zZ8dkiC1m5wgjyBvGG6Iw8a-w1p92ofqRPgcspD6AEG_rsSnVL8TPvh.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sushi-s-ugryom-218176335-10752433?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sushi"
+    },
+    {
+      "name": "Суши с креветкой",
+      "category": null,
+      "price": 670,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-71.vkuserphoto.ru/s/v1/ig2/nNAfjb7wR6ihWcHt5Yy5hHyT7WlGuqWC1G4E66SAbD1tEpml_8WlJsEzduoVMXKKl4OuMwRSsCyUM6EmmEUWLse9ffIVYQ.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/sushi-s-krevetkoy-218176335-10752429?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sushi"
+    },
+    {
+      "name": "Курочка-барбекю",
+      "category": null,
+      "price": 630,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-71.vkuserphoto.ru/s/v1/ig2/zyAagD_4KtA0OLDKRWNsEOMPNbFuclJHZBJDrrMC2fSK1LXePPkZ3IVBUL3JsoA3nPWKsAV5bRR_Hsn80ikxOdb1Zf1h9A.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/kurochka-barbekyu-218176335-10708126?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "snacks"
+    },
+    {
+      "name": "Маргарита",
+      "category": null,
+      "price": 865,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-2.vkuserphoto.ru/s/v1/ig2/B5haXWEHJb3x-ACBpbqp_qBDF7WcFxahPeqC1sfcqzZ8E6KQPoul77TKhPSAaedtiU6wSoizsHUd8XEwjcvKnH8p.jpg?background=ffffff&crop=0%2C64%2C960%2C1152&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/margarita-218176335-10708124?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "pizza"
+    },
+    {
+      "name": "Темпура мини",
+      "category": null,
+      "price": 630,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-15.vkuserphoto.ru/s/v1/ig2/-zZQwXRWGCc-kxx0XWOqHpJDWsFt-zvps9qMXN30k7Lc1CRCIELgZATa45AIbQI3dbiffViS7dowFKjEattk8xKznXP2zg.jpg?background=ffffff&crop=0%2C64%2C960%2C1152&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/tempura-mini-218176335-10708121?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "fried"
+    },
+    {
+      "name": "Унаги",
+      "category": null,
+      "price": 2399,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-67.vkuserphoto.ru/s/v1/ig2/32WSGZETm7wZ7cIYYfJBTwXNM1ZE-EmXBgK_vP8pR4ssVylt6rHieRpdOJk2eFc4AeA4bwcc3Pokbu28zz8fK3jb.jpg?background=ffffff&crop=170%2C0%2C800%2C960&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/unagi-218176335-10708106?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sushi"
+    },
+    {
+      "name": "Семейный",
+      "category": null,
+      "price": 570,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-83.vkuserphoto.ru/s/v1/ig2/9CrLsoLvh-_NIVt69Ol4h2Y3ksAXc-yqdRi3mrgbZGxpKkgF3mu9x2IcH_rz29gcsCCzIl0m3dJmiQDgclQMf_C-.jpg?background=ffffff&crop=432%2C0%2C1600%2C1920&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/semeyny-218176335-10708043?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Маки сет",
+      "category": null,
+      "price": 700,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.vkuserphoto.ru/s/v1/ig2/Rw0LzzNoC-SWCgy8zdnoz-8FWDsMZCDhYpNX-hoBu91m-mDpjrknao4iJYzuE8TH7V77D35mb7EoS8NcQVA6_pNnuOdHPg.jpg?background=ffffff&crop=320%2C0%2C1600%2C1920&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/maki-set-218176335-10708036?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "maki"
+    },
+    {
+      "name": "Магия",
+      "category": null,
+      "price": 160,
+      "source": "https://vk.ru/market-218176335",
+      "status": "needs_verification",
+      "photo": "https://sun9-61.vkuserphoto.ru/s/v1/ig2/ZWKS1xPgtxKGovWifbZlM5QhzFcWB0i6wMouGNkpEzyE-Yv7181y1eBElnrDjCgfJsfsBiJKYZR58dTxVNeAOiI2.jpg?background=ffffff&crop=0%2C64%2C960%2C1152&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/magia-218176335-10678998?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "sets"
+    },
+    {
+      "name": "Соевый соус",
+      "category": "Бесплатно",
+      "price": 0,
+      "free": true,
+      "source": "https://vk.ru/smolroll (описание: «прилагается БЕСПЛАТНО»)",
+      "note": "бесплатная добавка к заказу; в VK-маркете есть и отдельная продажа; проверить",
+      "status": "needs_verification",
+      "catKey": "free"
+    },
+    {
+      "name": "Имбирь",
+      "category": "Бесплатно",
+      "price": 0,
+      "free": true,
+      "source": "https://vk.ru/smolroll (описание: «прилагается БЕСПЛАТНО»)",
+      "note": "бесплатная добавка к заказу; в VK-маркете есть и отдельная продажа; проверить",
+      "status": "needs_verification",
+      "photo": "https://sun9-48.vkuserphoto.ru/s/v1/ig2/jU_XpXvYKuCCVFxuk7DjGBR9ffxU3pjSBOkn7je02w8fPR9PrRhmwRmjSl-tq81tDR8QAol7X_CeYrQEMgNbqfZYJNar5A.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/imbir-218176335-10752445?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "free"
+    },
+    {
+      "name": "Палочки",
+      "category": "Бесплатно",
+      "price": 0,
+      "free": true,
+      "source": "https://vk.ru/smolroll (описание: «прилагается БЕСПЛАТНО»)",
+      "note": "бесплатная добавка к заказу; проверить",
+      "status": "needs_verification",
+      "catKey": "free"
+    },
+    {
+      "name": "Васаби",
+      "category": "Бесплатно",
+      "price": 0,
+      "free": true,
+      "source": "https://vk.ru/smolroll (описание: «прилагается БЕСПЛАТНО»)",
+      "note": "бесплатная добавка к заказу; в VK-маркете также отдельная продажа «Васаби»; проверить",
+      "status": "needs_verification",
+      "photo": "https://sun9-77.vkuserphoto.ru/s/v1/ig2/5cyzInzaWzaajF8sooPY3pic-KtHJUlVZYdwyLW7b7QLjl7uLcxYH9qq1CKDu3c1v3EAskv9NQSaUSPO-QlwlUsbNS7i0w.jpg?background=ffffff&crop=0%2C108%2C1620%2C1944&quality=90&size=150x180",
+      "photo_source": "https://vk.ru/market/product/vasabi-218176335-10752447?ref_source=community_goods&screen=market&with_group_header=1",
+      "photo_status": "needs_verification",
+      "catKey": "free"
+    }
+  ],
+  "items_note": "Позиционное меню (название + состав + вес + базовая цена + фото) в читаемом виде в публичной группе VK НЕ найдено и НЕ выдумано. Полное меню — в мини-приложении SMOLROLL / ботах; см. needs_verification.md. Заполните items реальными данными.",
+  "promo_sets": [
+    {
+      "name": "Сет «Гурман»",
+      "category": "sets",
+      "promo": "GURMAN10",
+      "discount": "10%",
+      "price_promo": 1296,
+      "price_base": 1440,
+      "composition": null,
+      "weight": null,
+      "photo": null,
+      "source": "https://vk.ru/smolroll (пост «Сегодня Гурман…»)",
+      "status": "needs_verification",
+      "note": "промо-цена из поста; акция «сегодня», не суммируется; актуальность проверить"
+    },
+    {
+      "name": "Сет «Люкс»",
+      "category": "sets",
+      "promo": "LUX10",
+      "discount": "10%",
+      "price_promo": 1305,
+      "price_base": 1450,
+      "composition": null,
+      "weight": null,
+      "photo": null,
+      "source": "https://vk.ru/smolroll (пост 18 ноя «ЛЮКС ПО СПЕЦ�?АЛЬНОЙ ЦЕНЕ!»)",
+      "status": "needs_verification",
+      "note": "промо-цена из поста; не суммируется; актуальность проверить"
+    },
+    {
+      "name": "Сет «Семейный»",
+      "category": "sets",
+      "promo": "FAMILY10",
+      "discount": "10%",
+      "price_promo": 2159,
+      "price_base": 2399,
+      "composition": null,
+      "weight": null,
+      "photo": null,
+      "source": "https://vk.ru/smolroll (пост 18 ноя «Семейный вечер»)",
+      "status": "needs_verification",
+      "note": "промо-цена из поста; «только сегодня»; не суммируется; актуальность проверить"
+    },
+    {
+      "name": "Сет «Ямми»",
+      "category": "sets",
+      "promo": "ЯММ�?15",
+      "discount": "15%",
+      "price_promo": 1079,
+      "price_base": 1270,
+      "composition": null,
+      "weight": null,
+      "photo": null,
+      "source": "https://vk.ru/smolroll (пост 4 ноя «День народного единства»)",
+      "status": "needs_verification",
+      "note": "промо-цена из поста; «только 4 ноября»; не суммируется; актуальность проверить"
+    },
+    {
+      "name": "Сет «Маки сет-XL»",
+      "category": "sets",
+      "promo": "МАК�?10",
+      "discount": "10%",
+      "price_promo": 1125,
+      "price_base": 1250,
+      "composition": null,
+      "weight": null,
+      "photo": null,
+      "source": "https://vk.ru/smolroll (пост 2 ноя «МАК�? СЕТ-XL…»)",
+      "status": "needs_verification",
+      "note": "промо-цена из поста; «только сегодня»; не суммируется; актуальность проверить"
+    },
+    {
+      "name": "Сет «Окинава»",
+      "category": "sets",
+      "promo": "OKI15",
+      "discount": "15%",
+      "price_promo": 1352,
+      "price_base": 1590,
+      "composition": null,
+      "weight": null,
+      "photo": null,
+      "source": "https://vk.ru/smolroll (пост 30 окт «ОК�?НАВА…»)",
+      "status": "needs_verification",
+      "note": "промо-цена из поста; «только сегодня»; не суммируется; актуальность проверить"
+    },
+    {
+      "name": "Сет «Киота»",
+      "category": "sets",
+      "promo": "К�?ОТА15",
+      "discount": "15%",
+      "price_promo": 1148,
+      "price_base": 1350,
+      "composition": null,
+      "weight": null,
+      "photo": null,
+      "source": "https://vk.ru/smolroll (пост 29 окт «К�?ОТА СО СК�?ДКОЙ 15%!»)",
+      "status": "needs_verification",
+      "note": "промо-цена из поста; не суммируется; актуальность проверить"
+    }
+  ],
+  "promos": [
+    {
+      "title": "Скидка 20% на первый заказ от 1300 ₽",
+      "promo": "FIRST20",
+      "channel": "мини-приложение",
+      "source": "https://vk.ru/smolroll (закреплённый пост)",
+      "status": "needs_verification",
+      "note": "актуальность проверить; не суммируется (для таких акций); в постах оговорки"
+    },
+    {
+      "title": "ASSORTI10",
+      "promo": "ASSORTI10",
+      "channel": "?",
+      "source": "комментарий пользователя, не пост SmolRoll",
+      "status": "not_confirmed",
+      "note": "НЕ используем: комментарий не от автора группы; не подтверждено"
+    }
+  ],
+  "not_confirmed": [
+    "калорийность",
+    "аллергены",
+    "состав блюд",
+    "вес блюд",
+    "базовые цены позиций",
+    "карта/гео",
+    "отзывы/рейтинг",
+    "юр. данные/�?НН",
+    "фото блюд (проверка)"
+  ],
+  "status": "needs_verification"
+}

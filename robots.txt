@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snazzy-pasca-a2cb42.netlify.app/sitemap.xml

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmolRoll — доставка роллов, суши и пиццы в Смоленске</title>
+  <meta name="description" content="Закажите роллы, суши, сеты и пиццу SmolRoll с доставкой по Смоленску. Ежедневно с 11:00 до 22:00. Заказ на сайте, в VK, Telegram или по телефону +7 (4812) 56-55-35.">
+  <meta name="theme-color" content="#ff5a00">
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://smolroll.onrender.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="SmolRoll">
+  <meta property="og:title" content="SmolRoll — доставка роллов и пиццы в Смоленске">
+  <meta property="og:description" content="Роллы, суши, сеты и пицца. Ежедневно с 11:00 до 22:00.">
+  <meta property="og:url" content="https://smolroll.onrender.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
+  <link rel="stylesheet" href="fishka.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SmolRoll">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "SmolRoll",
+    "description": "Доставка роллов и пиццы в Смоленске и Заднепровье.",
+    "telephone": "+74812565535",
+    "url": "https://smolroll.onrender.com/",
+    "sameAs": ["https://vk.ru/smolroll", "https://t.me/smolroll_bot", "https://max.ru/id671403022994_bot"],
+    "address": [
+      {"@type": "PostalAddress", "streetAddress": "ул. Витебская, 27", "addressLocality": "Смоленск", "addressCountry": "RU"},
+      {"@type": "PostalAddress", "streetAddress": "ул. Рыленкова, 77Б", "addressLocality": "Смоленск", "addressCountry": "RU"}
+    ],
+    "openingHours": "Mo-Su 11:00-22:00"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="hd">
+    <div class="wrap hd-in">
+      <a class="brand" href="#top" aria-label="SmolRoll — на главную">
+        <img class="logo" src="assets/logo.jpg" alt="" width="42" height="42" onerror="this.outerHTML='<span class=\'logo-fallback\'>S</span>'">
+        <span class="brand-name">SmolRoll</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#promos">Акции</a>
+        <a href="#order">Как заказать</a>
+        <a href="#hours">Доставка</a>
+        <a href="#contacts">Контакты</a>
+        <a href="track.html">Отследить заказ</a>
+      </nav>
+      <div class="hd-actions">
+        <a class="hd-phone" href="tel:+74812565535">+7 (4812) 56-55-35</a>
+        <button class="icon-btn account-btn" id="account-open" type="button" aria-haspopup="dialog" aria-controls="account-drawer" aria-label="Войти в аккаунт" title="Аккаунт">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-4 3.1-6 7-6s6.3 2 7 6"/></svg>
+        </button>
+        <button class="cart-btn" id="cart-open" type="button" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+          <span class="cart-label">Корзина</span><span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-banner">
+        <div class="hero-dish hero-dish-main" data-hero-dish="0" aria-hidden="true">
+          <span class="hero-dish-fallback">SMOLROLL</span>
+          <img alt="" loading="eager">
+        </div>
+        <div class="hero-dish hero-dish-top" data-hero-dish="1" hidden aria-hidden="true"><img alt="" loading="lazy"></div>
+        <div class="hero-dish hero-dish-bottom" data-hero-dish="2" hidden aria-hidden="true"><img alt="" loading="lazy"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="wrap hero-copy reveal">
+          <p class="hero-kicker">SmolRoll · Смоленск</p>
+          <h1 id="hero-title">Роллы, которые<br><span>хочется повторить</span></h1>
+          <p class="hero-sub">Свежие суши, сеты и пицца с доставкой по городу.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#menu">Смотреть меню <span aria-hidden="true">→</span></a>
+            <span class="hero-time"><span class="live-dot" aria-hidden="true"></span> Ежедневно 11:00–22:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap service-wrap reveal">
+        <div class="service-panel">
+          <div class="service-switch" role="group" aria-label="Способ получения">
+            <button class="is-active" id="service-delivery" type="button" aria-pressed="true">Доставка</button>
+            <button id="service-pickup" type="button" aria-pressed="false">Самовывоз</button>
+          </div>
+          <button class="service-address" id="service-address" type="button">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span id="service-address-label">Указать адрес доставки</span><span class="service-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <button class="bonus-banner" id="bonus-open" type="button">
+          <span class="bonus-icon" aria-hidden="true">S</span>
+          <span class="bonus-copy"><strong>Заказывайте со своего аккаунта</strong><small>Войдите, чтобы сохранять адреса и быстрее оформлять заказы</small></span>
+          <span class="service-chevron" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section promo-section" id="promos" aria-labelledby="promos-title">
+      <div class="wrap">
+        <header class="sec-head compact-head reveal">
+          <h2 id="promos-title">Акции</h2>
+          <a href="https://vk.ru/smolroll" target="_blank" rel="noopener">Все новости в VK <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="promo-hero reveal">
+          <span class="promo-hero-badge">−20%</span>
+          <div><h3>Скидка на первый заказ</h3><p>20% при заказе от 1300 ₽ по промокоду <strong>FIRST20</strong>.</p></div>
+          <a href="#menu" aria-label="Выбрать блюда для первого заказа">→</a>
+        </div>
+        <ul class="promo-grid" id="promo-grid" aria-live="polite"></ul>
+        <noscript><p class="hint">Включите JavaScript или смотрите акции в группе <a href="https://vk.ru/smolroll" target="_blank" rel="noopener">vk.ru/smolroll</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="recommended-section" aria-labelledby="recommended-title">
+      <div class="wrap">
+        <h2 id="recommended-title">Рекомендуем</h2>
+        <ul class="quick-grid" id="recommended-items"><li class="quick-loading">Подбираем блюда…</li></ul>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <header class="sec-head compact-head reveal">
+          <h2 id="menu-title">Меню</h2>
+          <span class="menu-found" id="menu-found" aria-live="polite"></span>
+        </header>
+
+        <div class="catalog-controls">
+          <div class="cat-tabs submenu" id="menu-subtabs" role="group" aria-label="Категории меню">
+            <button class="tab is-active" type="button" data-cat="all" aria-pressed="true">Все блюда</button>
+            <button class="tab" type="button" data-cat="sets" aria-pressed="false">🍱 Сеты</button>
+            <button class="tab" type="button" data-cat="pizza" aria-pressed="false">🍕 Пицца</button>
+            <button class="tab" type="button" data-cat="maki" aria-pressed="false">🍣 Маки</button>
+            <button class="tab" type="button" data-cat="zapech" aria-pressed="false">🔥 Запечённые</button>
+            <button class="tab" type="button" data-cat="fried" aria-pressed="false">🍤 Жаренные</button>
+            <button class="tab" type="button" data-cat="sushi" aria-pressed="false">🍣 Суши</button>
+            <button class="tab" type="button" data-cat="gunkan" aria-pressed="false">🍙 Гунканы</button>
+            <button class="tab" type="button" data-cat="poke" aria-pressed="false">🥗 Поке</button>
+            <button class="tab" type="button" data-cat="wok" aria-pressed="false">🥢 Wok</button>
+            <button class="tab" type="button" data-cat="soup" aria-pressed="false">🍜 Супы</button>
+            <button class="tab" type="button" data-cat="snacks" aria-pressed="false">🍟 Закуски</button>
+            <button class="tab" type="button" data-cat="free" aria-pressed="false">🎁 Бесплатно</button>
+          </div>
+          <div class="menu-tools" id="menu-tools">
+            <div class="menu-search">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              <label class="sr-only" for="menu-search-input">Поиск по меню</label>
+              <input id="menu-search-input" type="search" placeholder="Найти блюдо" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <ul class="grid" id="menu-items" aria-busy="false"><li class="menu-loading hint">Загрузка меню…</li></ul>
+        <div class="menu-empty reveal" id="menu-empty" hidden>
+          <h3>Меню временно недоступно</h3>
+          <p>Обновите страницу или посмотрите актуальные блюда в нашей группе VK.</p>
+          <div class="menu-empty-actions"><a class="btn btn-primary" href="https://vk.ru/smolroll" target="_blank" rel="noopener">Открыть меню в VK</a><a class="btn btn-secondary" href="tel:+74812565535">Позвонить</a></div>
+        </div>
+
+        <section class="free-menu reveal" id="menu-free" aria-labelledby="menu-free-title">
+          <div class="free-menu-head"><div><h3 id="menu-free-title">Бесплатно к заказу</h3><p>Добавьте соевый соус, васаби, имбирь и палочки.</p></div><span>0 ₽</span></div>
+          <ul class="free-grid">
+            <li><span>Соевый соус</span><button class="free-add" type="button" data-add-free="Соевый соус" aria-label="Добавить соевый соус">+</button></li>
+            <li><span>Васаби</span><button class="free-add" type="button" data-add-free="Васаби" aria-label="Добавить васаби">+</button></li>
+            <li><span>Имбирь</span><button class="free-add" type="button" data-add-free="Имбирь" aria-label="Добавить имбирь">+</button></li>
+            <li><span>Палочки</span><button class="free-add" type="button" data-add-free="Палочки" aria-label="Добавить палочки">+</button></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="order" aria-labelledby="order-title">
+      <div class="wrap">
+        <header class="sec-head compact-head reveal"><div><h2 id="order-title">Заказывайте удобным способом</h2><p class="sec-sub">На сайте, в мессенджере или по телефону.</p></div></header>
+        <div class="order-grid">
+          <a class="order-card reveal" href="https://vk.ru/smolroll" target="_blank" rel="noopener"><span class="order-icon">VK</span><h3>Заказать в VK</h3><p>Мини-приложение SmolRoll внутри ВКонтакте.</p><span class="order-go">Открыть →</span></a>
+          <a class="order-card reveal" href="https://t.me/smolroll_bot" target="_blank" rel="noopener"><span class="order-icon">✈</span><h3>Telegram-бот</h3><p>Оформление заказа в Telegram.</p><span class="order-go">Открыть →</span></a>
+          <a class="order-card reveal" href="https://max.ru/id671403022994_bot" target="_blank" rel="noopener"><span class="order-icon">M</span><h3>Max-бот</h3><p>SmolRoll в мессенджере Max.</p><span class="order-go">Открыть →</span></a>
+          <a class="order-card reveal" href="tel:+74812565535"><span class="order-icon">☎</span><h3>Позвонить</h3><p><strong>+7 (4812) 56-55-35</strong><br>54-30-30</p><span class="order-go">Позвонить →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hours" aria-labelledby="hours-title">
+      <div class="wrap info-grid">
+        <div class="info-block reveal"><span class="info-icon">🕒</span><div><h2 id="hours-title">Режим работы</h2><p>Доставка и самовывоз<br><strong>ежедневно с 11:00 до 22:00</strong></p></div></div>
+        <div class="info-block reveal"><span class="info-icon">📍</span><div><h2>Два адреса</h2><p>ул. Витебская, 27, д. Новые-Батеки<br>ул. Рыленкова, 77Б, Смоленск</p></div></div>
+        <div class="info-block reveal"><span class="info-icon">🎁</span><div><h2>Приятное дополнение</h2><p>Соевый соус, васаби, имбирь<br>и палочки — бесплатно к заказу.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="wrap">
+        <header class="sec-head compact-head reveal"><h2 id="contacts-title">Контакты</h2></header>
+        <div class="contact-grid">
+          <div class="contact-card reveal"><h3>Телефоны</h3><a href="tel:+74812565535">+7 (4812) 56-55-35</a><a href="tel:+74812543030">54-30-30</a></div>
+          <div class="contact-card reveal"><h3>Мы в мессенджерах</h3><a href="https://vk.ru/smolroll" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/smolroll_bot" target="_blank" rel="noopener">Telegram</a><a href="https://max.ru/id671403022994_bot" target="_blank" rel="noopener">Max</a></div>
+          <div class="contact-card reveal"><h3>Самовывоз</h3><address>ул. Витебская, 27</address><address>ул. Рыленкова, 77Б</address></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-main">
+      <a class="brand footer-brand" href="#top"><img class="logo" src="assets/logo.jpg" alt="" width="46" height="46"><span class="brand-name">SmolRoll</span></a>
+      <div class="footer-links"><a href="#menu">Меню</a><a href="#promos">Акции</a><a href="#hours">Доставка и самовывоз</a><a href="track.html">Отследить заказ</a></div>
+      <div class="footer-contact"><a class="footer-phone" href="tel:+74812565535">+7 (4812) 56-55-35</a><span>Ежедневно: 11:00–22:00</span></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year">2026</span> SmolRoll</span><div><a href="offer.html">Оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="returns.html">Возврат и жалобы</a></div></div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Наверх" hidden>↑</button>
+
+  <div class="drawer-overlay" id="cart-overlay" hidden></div>
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head"><h2 id="cart-title">Корзина</h2><button class="icon-btn" type="button" id="cart-close" aria-label="Закрыть корзину">✕</button></div>
+    <div class="drawer-body" id="cart-body"></div><div class="drawer-foot" id="cart-foot"></div>
+  </aside>
+
+  <div class="drawer-overlay" id="account-overlay" hidden></div>
+  <aside class="drawer" id="account-drawer" role="dialog" aria-modal="true" aria-labelledby="account-title" hidden>
+    <div class="drawer-head"><h2 id="account-title">Аккаунт</h2><button class="icon-btn" type="button" id="account-close" aria-label="Закрыть">✕</button></div>
+    <div class="drawer-body" id="account-body"></div>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

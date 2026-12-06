@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmolRoll Admin</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#0d0d0f;color:#eee;line-height:1.5}
+    .login-wrap{max-width:400px;margin:100px auto;padding:30px;background:#1a1a1e;border-radius:12px}
+    .login-wrap h1{margin-bottom:20px;font-size:1.5rem}
+    input,select,textarea,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #333;background:#25252a;color:#eee;width:100%;margin-bottom:10px}
+    button{background:#EA540D;color:#fff;border:none;cursor:pointer;font-weight:600}
+    button:hover{background:#c44a0b}
+    .admin{display:flex;min-height:100vh}
+    .sidebar{width:220px;background:#141418;padding:20px;border-right:1px solid #2a2a2e}
+    .sidebar h2{color:#EA540D;margin-bottom:20px;font-size:1.2rem}
+    .sidebar nav{display:flex;flex-direction:column;gap:5px}
+    .sidebar a{color:#aaa;text-decoration:none;padding:10px 12px;border-radius:8px;display:block}
+    .sidebar a:hover,.sidebar a.active{background:#25252a;color:#EA540D}
+    .main{flex:1;padding:24px;overflow-y:auto}
+    .main h1{margin-bottom:20px}
+    .card{background:#1a1a1e;border:1px solid #2a2a2e;border-radius:12px;padding:20px;margin-bottom:20px}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{text-align:left;padding:10px;border-bottom:1px solid #2a2a2e}
+    th{color:#888;font-weight:600}
+    .btn-sm{padding:5px 10px;font-size:.85rem}
+    .btn-del{background:#c33}
+    .btn-edit{background:#2a6}
+    .form-row{display:flex;gap:10px;margin-bottom:10px}
+    .form-row>*{flex:1}
+    .hidden{display:none!important}
+    .status-new{color:#f0b429}
+    .status-confirmed{color:#4caf50}
+    .status-preparing{color:#2196f3}
+    .status-delivering{color:#9c27b0}
+    .status-completed{color:#4caf50}
+    .status-cancelled{color:#f44336}
+    .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;background:#333}
+    .loading{opacity:.5;pointer-events:none}
+    /* Кухня */
+    .orders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+    .order-card{background:#1a1a1e;border:2px solid #2a2a2e;border-radius:var(--rl,12px);padding:16px;position:relative}
+    .order-card.new{border-color:#EA540D}
+    .order-card.preparing{border-color:#f0b429}
+    .order-card.delivering{border-color:#9c27b0}
+    .order-card.completed{border-color:#4caf50}
+    .order-card.overdue{border-color:#f44336;box-shadow:0 0 0 2px rgba(244,67,54,.3)}
+    .order-number{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+    .order-customer{font-size:.9rem;color:#aaa;margin-bottom:8px}
+    .order-addr{font-size:.8rem;color:#888;margin:6px 0}
+    .order-scheduled{font-size:.8rem;color:#EA540D;font-weight:700}
+    .order-items{font-size:.85rem;color:#eee;margin-bottom:12px;max-height:120px;overflow-y:auto}
+    .order-item{margin-bottom:4px}
+    .order-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .order-actions button{flex:1;padding:8px;border-radius:8px;border:none;font-weight:700;cursor:pointer;font-size:.85rem}
+    .btn-new{background:#EA540D;color:#090605}
+    .btn-preparing{background:#f0b429;color:#30301f}
+    .btn-delivering{background:#9c27b0;color:#090605}
+    .order-time{font-size:.75rem;color:#888;margin-top:8px}
+    .order-timer{font-weight:800}
+    .order-timer.late{color:#f44336}
+    .empty{text-align:center;padding:40px;color:#888}
+    .auto-refresh{font-size:.85rem;color:#888}
+    @media (max-width: 700px) {
+      body{overflow-x:hidden}
+      .login-wrap{margin:30px auto;padding:22px;width:calc(100% - 28px)}
+      .admin{display:block}
+      .sidebar{width:100%;padding:10px;border-right:0;border-bottom:1px solid #2a2a2e}
+      .sidebar h2{font-size:1rem;margin-bottom:8px}
+      .sidebar nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+      .sidebar a{white-space:nowrap;padding:8px 10px;font-size:.82rem}
+      .main{padding:14px}
+      .main h1{font-size:1.25rem;margin-bottom:14px}
+      .card{padding:12px;overflow-x:auto}
+      table{min-width:560px;font-size:.8rem}
+      .form-row{flex-direction:column;gap:0}
+      .orders-grid{grid-template-columns:1fr}
+      .order-card .order-actions{flex-direction:column}
+      .order-actions button{width:100%}
+      #bulk-menu-modal > div, #item-modal > div, #category-modal > div, #zone-modal > div, #promo-modal > div, #order-detail-modal > div { width:calc(100vw - 24px) !important; max-height:88dvh; overflow-y:auto; }
+      #order-nav{flex-direction:column}
+      #order-nav button{width:100%}
+      .sound-toggle,.logout-btn{font-size:.78rem;padding:7px 10px}
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div class="login-wrap" id="login-view">
+    <h1>🔐 SmolRoll Admin</h1>
+    <form id="login-form">
+      <input type="text" id="username" placeholder="Логин" value="admin" required>
+      <input type="password" id="password" placeholder="Пароль" required>
+      <button type="submit">Войти</button>
+      <p id="login-error" style="color:#f87171;font-size:.85rem"></p>
+    </form>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="admin hidden" id="admin-view">
+    <aside class="sidebar">
+      <h2>🍣 SmolRoll</h2>
+      <nav>
+        <a href="#" data-view="menu" class="active">📋 Меню</a>
+        <a href="#" data-view="orders">📦 Заказы</a>
+        <a href="#" data-view="kitchen">🍳 Кухня</a>
+        <a href="#" data-view="zones">🗺️ Зоны доставки</a>
+        <a href="#" data-view="settings">⚙️ Настройки</a>
+        <a href="#" data-view="stats">📊 Статистика</a>
+        <a href="#" data-view="promo">🎟️ Промокоды</a>
+        <a href="#" data-view="staff">👥 Сотрудники</a>
+        <a href="#" data-view="reviews-mod">📝 Модерация отзывов</a>
+        <a href="#" data-view="logs">📜 Логи админа</a>
+        <a href="#" id="logout">🚪 Выйти</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <!-- MENU VIEW -->
+      <div id="view-menu">
+        <h1>Меню <button class="btn-sm" id="add-item">+ Добавить</button> <button class="btn-sm" id="add-category">+ Категория</button> <button class="btn-sm" id="bulk-menu-btn">Массовое стоп-лист</button></h1>
+        <div class="card">
+          <table id="menu-table">
+            <thead><tr><th><input type="checkbox" id="menu-select-all" title="Выбрать все"></th><th>Название</th><th>Категория</th><th>Цена</th><th>Метки / наличие</th><th>Действия</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- МОДАЛКА МАССОВОГО СТОП-ЛИСТА -->
+      <div id="bulk-menu-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100">
+        <div style="background:#1a1a1e;padding:24px;border-radius:12px;width:420px">
+          <h2>Массовое обновление наличия</h2>
+          <p>Установить «В наличии» для выбранных позиций.</p>
+          <form id="bulk-menu-form">
+            <label><input type="checkbox" id="bulk-in-stock" checked> В наличии</label>
+            <button type="submit" class="btn-primary" style="margin-top:12px">Применить</button>
+            <button type="button" id="bulk-menu-close" class="btn-secondary" style="margin-top:12px">Отмена</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ORDERS VIEW -->
+      <div id="view-orders" class="hidden">
+        <h1>Заказы</h1>
+        <div class="card">
+          <table id="orders-table">
+            <thead><tr><th>№</th><th>Дата</th><th>Адрес</th><th>Сумма</th><th>Статус</th><th>Действия</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- КУХНЯ ВИД -->
+      <div id="view-kitchen" class="hidden">
+        <h1>Кухня</h1>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span class="auto-refresh">Заказы на приготовление · обновление каждые 10 сек</span>
+            <button class="sound-toggle" id="kitchen-sound-toggle" type="button">🔔 Звук: вкл</button>
+          </div>
+          <div id="kitchen-orders-container" class="orders-grid">
+            <div class="empty">Загрузка заказов…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONES VIEW -->
+      <div id="view-zones" class="hidden">
+        <h1>Зоны доставки <button class="btn-sm" id="add-zone">+ Добавить</button></h1>
+        <div class="card">
+          <table id="zones-table">
+            <thead><tr><th>Название</th><th>Описание</th><th>Цена</th><th>Бесплатно от</th><th>Действия</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div id="view-settings" class="hidden">
+        <h1>Настройки</h1>
+        <div class="card">
+          <form id="settings-form">
+            <div class="form-row"><label>Название магазина<input name="shop_name"></label></div>
+            <div class="form-row"><label>Телефон<input name="shop_phone"></label></div>
+            <div class="form-row"><label>Доп. телефон<input name="shop_phone_secondary"></label></div>
+            <div class="form-row"><label>Адрес 1<input name="shop_address_1"></label></div>
+            <div class="form-row"><label>Адрес 2<input name="shop_address_2"></label></div>
+            <div class="form-row"><label>Часы доставки<input name="delivery_hours"></label></div>
+            <div class="form-row"><label>Часы самовывоза<input name="pickup_hours"></label></div>
+            <hr style="border-color:#333;margin:20px 0">
+            <h3>Онлайн-оплата и чеки</h3>
+            <p class="hint">Для приёма карты и СБП выберите ЮKassa. ATOL и CloudKassir в текущей версии не создают платёжные ссылки.</p>
+            <div class="form-row"><label>Провайдер<select name="online_kassa_provider"><option value="none">Не выбран</option><option value="yookassa">ЮKassa</option><option value="atol">ATOL (не подключён)</option><option value="cloudkassir">CloudKassir (не подключён)</option><option value="other">Другой (не подключён)</option></select></label></div>
+            <div class="form-row"><label>API URL<input name="online_kassa_api_url" placeholder="https://api.yookassa.ru/v3"></label></div>
+            <div class="form-row"><label>Shop ID<input name="online_kassa_api_key" type="password" autocomplete="off"></label></div>
+            <div class="form-row"><label>Секретный ключ<input name="online_kassa_api_secret" type="password" autocomplete="new-password"></label></div>
+            <div class="form-row"><label>НДС для чека<select name="online_kassa_vat_code"><option value="1">НДС 20%</option><option value="2">НДС 10%</option><option value="3">НДС 20/120</option><option value="4">НДС 0%</option><option value="5">НДС освобождается</option><option value="6">Без НДС</option></select></label></div>
+            <div class="form-row"><label>Онлайн-оплата включена?<select name="online_kassa_enabled"><option value="0">Нет</option><option value="1">Да</option></select></label></div>
+            <p class="hint">В кабинете ЮKassa настройте HTTP-уведомления на <code>/api/payments/callback</code> для событий payment.succeeded и payment.canceled. Код НДС согласуйте с бухгалтером.</p>
+            <button type="submit">Сохранить</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Смена пароля</h3>
+          <form id="password-form">
+            <div class="form-row"><label>Текущий пароль<input name="old_password" type="password" required></label></div>
+            <div class="form-row"><label>Новый пароль<input name="new_password" type="password" required></label></div>
+            <button type="submit">Сменить</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- STATS VIEW -->
+      <div id="view-stats" class="hidden">
+        <h1>Статистика <button class="btn-sm" id="export-stats" type="button">📊 Экспорт в Excel</button></h1>
+        <div class="card">
+          <div style="display:flex;gap:20px;flex-wrap:wrap">
+            <div style="flex:1;min-width:150px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)">
+              <div style="font-size:.8rem;color:var(--ink-faint)">Выручка сегодня</div>
+              <div style="font-size:1.5rem;font-weight:800" id="stat-revenue-today">—</div>
+            </div>
+            <div style="flex:1;min-width:150px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)">
+              <div style="font-size:.8rem;color:var(--ink-faint)">Выручка неделя</div>
+              <div style="font-size:1.5rem;font-weight:800" id="stat-revenue-week">—</div>
+            </div>
+            <div style="flex:1;min-width:150px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)">
+              <div style="font-size:.8rem;color:var(--ink-faint)">Выручка месяц</div>
+              <div style="font-size:1.5rem;font-weight:800" id="stat-revenue-month">—</div>
+            </div>
+            <div style="flex:1;min-width:150px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)">
+              <div style="font-size:.8rem;color:var(--ink-faint)">Заказов всего</div>
+              <div style="font-size:1.5rem;font-weight:800" id="stat-orders-all">—</div>
+            </div>
+          </div>
+          <div style="margin-top:20px">
+            <h3>Популярные блюда</h3>
+            <table id="stats-top-items">
+              <thead><tr><th>Блюдо</th><th>Количество</th><th>Выручка</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMO CODES VIEW -->
+      <div id="view-promo" class="hidden">
+        <h1>Промокоды <button class="btn-sm" id="add-promo">+ Добавить</button></h1>
+        <div class="card">
+          <table id="promo-table">
+            <thead><tr><th>Код</th><th>Тип</th><th>Значение</th><th>Мин. заказ</th><th>Макс. скидка</th><th>Использований</th><th>Активен</th><th>Действия</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="promo-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100">
+          <div style="background:#1a1a1e;padding:24px;border-radius:12px;width:400px">
+            <h2>Промокод</h2>
+            <form id="promo-form">
+              <input type="hidden" name="id">
+              <div class="form-row"><label>Код<input name="code" required placeholder="FIRST20"></label></div>
+              <div class="form-row"><label>Тип<select name="discount_type"><option value="percent">Процент (%)</option><option value="fixed">Фиксированная сумма (₽)</option></select></label></div>
+              <div class="form-row"><label>Значение<input name="discount_value" type="number" required></label></div>
+              <div class="form-row"><label>Мин. заказ (₽)<input name="min_order" type="number" value="0"></label></div>
+              <div class="form-row"><label>Макс. скидка (₽)<input name="max_discount" type="number"></label></div>
+              <div class="form-row"><label>Лимит использований<input name="uses_limit" type="number"></label></div>
+              <div class="form-row"><label>Активен<input type="checkbox" name="is_active" checked></label></div>
+              <button type="submit">Сохранить</button>
+              <button type="button" id="promo-close">Отмена</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAFF VIEW -->
+      <div id="view-staff" class="hidden">
+        <h1>Сотрудники</h1>
+        <div class="card">
+          <table id="staff-table">
+            <thead><tr><th>Логин</th><th>Роль</th><th>Активен</th><th>Права</th><th>Создан</th><th>Действия</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px">
+          <form id="staff-form" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+            <input name="username" placeholder="Логин" style="padding:8px;border:1px solid var(--line-strong);border-radius:6px">
+            <input name="password" placeholder="Пароль" type="password" style="padding:8px;border:1px solid var(--line-strong);border-radius:6px">
+            <select name="role" style="padding:8px;border:1px solid var(--line-strong);border-radius:6px">
+              <option value="owner">Владелец</option>
+              <option value="admin">Администратор</option>
+              <option value="manager">Менеджер</option>
+              <option value="cook">Повар / Кухня</option>
+              <option value="courier">Курьер</option>
+            </select>
+            <button type="submit" class="btn-primary">Создать</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ПРАВА СОТРУДНИКА -->
+      <div id="perm-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100">
+        <div style="background:#1a1a1e;padding:24px;border-radius:12px;width:min(640px,calc(100vw - 24px));max-height:88dvh;overflow-y:auto">
+          <h2 style="margin-bottom:10px">Права: <span id="perm-user"></span></h2>
+          <p class="hint" style="margin-bottom:12px">Отметьте разделы и действия. Владелец и администратор имеют все праваalways.</p>
+          <div id="perm-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px"></div>
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <button type="button" class="btn-primary" id="perm-save">Сохранить</button>
+            <button type="button" id="perm-close">Отмена</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS MODERATION VIEW -->
+      <div id="view-reviews-mod" class="hidden">
+        <h1>Модерация отзывов</h1>
+        <div class="card" id="reviews-pending">
+          <p>Загрузка…</p>
+        </div>
+      </div>
+
+      <!-- LOGS VIEW -->
+      <div id="view-logs" class="hidden">
+        <h1>Логи действий админа</h1>
+        <div class="card">
+          <table id="logs-table">
+            <thead><tr><th>Дата</th><th>Админ</th><th>Действие</th><th>Объект</th><th>ID объекта</th><th>Детали</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ITEM MODAL -->
+  <div id="item-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100">
+    <div style="background:#1a1a1e;padding:24px;border-radius:12px;width:500px;max-height:90vh;overflow-y:auto">
+      <h2 id="modal-title">Блюдо</h2>
+      <form id="item-form">
+        <input type="hidden" name="id">
+        <label>Название<input name="name" required></label>
+        <label>Категория<select name="category_slug" id="item-cat" required></select></label>
+        <label>Цена (₽)<input name="price" type="number" required></label>
+        <label>Старая цена<input name="old_price" type="number"></label>
+        <label>Состав<textarea name="composition" placeholder="Например: рис, лосось, сыр, огурец"></textarea></label>
+        <label>Описание<textarea name="description"></textarea></label>
+        <label>Вес<input name="weight" placeholder="Например: 320 г"></label>
+        <label>Фото URL<input name="image_url"></label>
+        <label>Загрузить фото<input type="file" name="photo" accept="image/*"></label>
+        <div id="item-photo-preview" style="margin-top:8px"></div>
+        <label>Источник URL<input name="source_url"></label>
+        <label><input type="checkbox" name="is_free"> Бесплатно</label>
+        <label><input type="checkbox" name="is_active" checked> Активно (показывать на сайте)</label>
+        <label><input type="checkbox" name="in_stock" checked> В наличии (снять галочку = стоп-лист)</label>
+        <label><input type="checkbox" name="is_hit"> Метка «Хит»</label>
+        <label><input type="checkbox" name="is_new"> Метка «Новинка»</label>
+        <label><input type="checkbox" name="is_spicy"> Метка «Острое»</label>
+        <label><input type="checkbox" name="is_vegetarian"> Метка «Вегетарианское»</label>
+        <label>Порядок<input name="sort_order" type="number" value="0"></label>
+        <button type="submit">Сохранить</button>
+        <button type="button" id="modal-close">Отмена</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CATEGORY MODAL -->
+  <div id="category-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100">
+    <div style="background:#1a1a1e;padding:24px;border-radius:12px;width:400px">
+      <h2>Новая категория</h2>
+      <form id="category-form">
+        <label>Slug (англ.)<input name="slug" required placeholder="napitki"></label>
+        <label>Название<input name="name" required placeholder="Напитки"></label>
+        <label>Порядок<input name="sort_order" type="number" value="0"></label>
+        <button type="submit">Создать</button>
+        <button type="button" id="category-close">Отмена</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ZONE MODAL -->
+  <div id="zone-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100">
+    <div style="background:#1a1a1e;padding:24px;border-radius:12px;width:400px">
+      <h2>Зона доставки</h2>
+      <form id="zone-form">
+        <input type="hidden" name="id">
+        <label>Название<input name="name" required></label>
+        <label>Описание<textarea name="description"></textarea></label>
+        <label>Цена доставки (₽)<input name="price" type="number" value="0"></label>
+        <label>Бесплатно от (₽)<input name="free_from" type="number" value="0"></label>
+        <label><input type="checkbox" name="is_active" checked> Активна</label>
+        <label>Порядок<input name="sort_order" type="number" value="0"></label>
+        <button type="submit">Сохранить</button>
+        <button type="button" id="zone-close">Отмена</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER DETAIL MODAL -->
+  <div id="order-detail-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:100">
+    <div style="background:#1a1a1e;padding:24px;border-radius:12px;width:560px;max-height:90vh;overflow-y:auto">
+      <h2>Заказ #<span id="order-detail-number"></span></h2>
+      <form id="order-detail-form">
+        <input type="hidden" name="id">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div>
+            <label>Имя<input name="customer_name" required></label>
+            <label>Телефон<input name="customer_phone" required></label>
+            <label>Статус<select name="status">
+              <option value="new">Новый</option>
+              <option value="confirmed">Подтверждён</option>
+              <option value="preparing">Готовится</option>
+              <option value="delivering">Доставляется</option>
+              <option value="completed">Готов</option>
+              <option value="cancelled">Отменён</option>
+            </select></label>
+          </div>
+          <div>
+            <label>Адрес доставки<textarea name="delivery_address" required></textarea></label>
+            <label>Комментарий<textarea name="comment"></textarea></label>
+            <label>Оплата <span id="order-detail-payment"></span></label>
+            <label>Статус оплаты <span id="order-detail-payment-status"></span></label>
+          </div>
+        </div>
+        <label style="margin-top:12px">Позиции</label>
+        <ul id="order-detail-items" style="list-style:disc;padding-left:20px;max-height:200px;overflow-y:auto"></ul>
+        <div style="margin-top:12px;font-weight:700">Итого: <span id="order-detail-total"></span></div>
+        <div style="margin-top:16px;display:flex;gap:8px">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <button type="button" id="order-detail-close" class="btn btn-secondary">Закрыть</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API = '/api/admin';
+    let admin = null;
+    let adminPerms = {};
+    let currentView = 'menu';
+
+    const VIEW_PERMS = {
+      menu: 'menu_view', orders: 'orders_view', kitchen: 'kitchen', zones: 'zones_edit',
+      settings: 'settings_edit', stats: 'stats_view', promo: 'promo_edit',
+      staff: 'staff_manage', 'reviews-mod': 'reviews_moderate', logs: 'logs_view'
+    };
+    function hasPerm(key){ return !!(adminPerms && adminPerms[key]); }
+    function canView(view){ return hasPerm(VIEW_PERMS[view]); }
+    function applyNavPermissions(){
+      document.querySelectorAll('.sidebar a[data-view]').forEach(a => {
+        a.style.display = canView(a.dataset.view) ? '' : 'none';
+      });
+    }
+    function firstAllowedView(){
+      for (const v of Object.keys(VIEW_PERMS)) if (canView(v)) return v;
+      return null;
+    }
+    let categories = [];
+
+    async function api(path, opts = {}) {
+      const url = path.startsWith('/delivery-zones') ? '/api' + path : API + path;
+      const res = await fetch(url, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', ...opts.headers },
+        credentials: 'same-origin'
+      });
+      if (!res.ok) throw new Error((await res.json()).error || res.statusText);
+      return res.json();
+    }
+
+    // LOGIN
+    document.getElementById('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const data = await api('/login', {
+          method: 'POST',
+          body: JSON.stringify({ username: document.getElementById('username').value, password: document.getElementById('password').value })
+        });
+        admin = data;
+        adminPerms = data.permissions || {};
+        if (admin.role === 'courier') { location.href = '/courier'; return; }
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+        applyNavPermissions();
+        loadView(firstAllowedView() || 'menu');
+      } catch (err) {
+        document.getElementById('login-error').textContent = err.message;
+      }
+    });
+
+    document.getElementById('logout').addEventListener('click', async e => {
+      e.preventDefault();
+      await api('/logout', { method: 'POST' });
+      location.reload();
+    });
+
+    // NAV
+    document.querySelectorAll('.sidebar a[data-view]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+        loadView(a.dataset.view);
+      });
+    });
+
+    function loadView(view) {
+      if (!canView(view)) return;
+      currentView = view;
+      ['menu','orders','kitchen','zones','settings','stats','promo','staff','reviews-mod','logs'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+      if (view === 'menu') loadMenu();
+      if (view === 'orders') loadOrders();
+      if (view === 'kitchen') loadKitchen();
+      if (view === 'zones') loadZones();
+      if (view === 'settings') loadSettings();
+      if (view === 'stats') loadStats();
+      if (view === 'promo') loadPromo();
+      if (view === 'staff') loadStaff();
+      if (view === 'reviews-mod') loadReviewsMod();
+      if (view === 'logs') loadLogs();
+    }
+
+    // MENU
+    let menuItemsCache = [];
+    // Звук кухни
+    let kitchenKnownIds = new Set();
+    let kitchenSoundOn = true;
+    let kitchenAudioCtx = null;
+
+    function kitchenBeep() {
+      if (!kitchenSoundOn) return;
+      try {
+        kitchenAudioCtx = kitchenAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.25, 0.5].forEach(function (t) {
+          const o = kitchenAudioCtx.createOscillator(), g = kitchenAudioCtx.createGain();
+          o.connect(g); g.connect(kitchenAudioCtx.destination);
+          o.frequency.value = 880; g.gain.value = 0.12;
+          o.start(kitchenAudioCtx.currentTime + t); o.stop(kitchenAudioCtx.currentTime + t + 0.18);
+        });
+      } catch (e) { }
+    }
+    function itemBadges(i) {
+      const b = [];
+      if (i.is_hit) b.push('<span class="tag" style="background:#EA540D">Хит</span>');
+      if (i.is_new) b.push('<span class="tag" style="background:#2a6">Новинка</span>');
+      if (i.is_spicy) b.push('<span class="tag" style="background:#c33">Острое</span>');
+      if (i.is_vegetarian) b.push('<span class="tag" style="background:#4caf50">Вег.</span>');
+      b.push(i.in_stock !== 0 ? '<span class="tag" style="background:#2a6">В наличии</span>' : '<span class="tag" style="background:#c33">СТОП</span>');
+      if (!i.is_active) b.push('<span class="tag">Скрыто</span>');
+      return b.join(' ');
+    }
+    async function loadMenu() {
+      const items = await api('/menu');
+      menuItemsCache = items;
+      const tbody = document.querySelector('#menu-table tbody');
+      const editable = hasPerm('menu_edit');
+      const heads = document.querySelectorAll('#menu-table thead th');
+      if (heads[0]) heads[0].style.display = editable ? '' : 'none';
+      if (heads[5]) heads[5].style.display = editable ? '' : 'none';
+      ['add-item','add-category','bulk-menu-btn'].forEach(id => {
+        const b = document.getElementById(id); if (b) b.style.display = editable ? '' : 'none';
+      });
+      tbody.innerHTML = items.map(i => `
+        <tr>
+          ${editable ? `<td><input type="checkbox" class="menu-row-check" data-id="${i.id}"></td>` : ''}
+          <td>${i.name}</td>
+          <td>${i.category_name || i.category_slug}</td>
+          <td>${i.price} ₽</td>
+          <td>${itemBadges(i)}</td>
+          ${editable ? `<td>
+            <button class="btn-sm" onclick="toggleStock(${i.id},${i.in_stock !== 0 ? 0 : 1})" title="Стоп-лист">${i.in_stock !== 0 ? '⏸ Стоп' : '▶ Вернуть'}</button>
+            <button class="btn-sm btn-edit" onclick="editItem(${i.id})">✏️</button>
+            <button class="btn-sm btn-del" onclick="delItem(${i.id})">🗑️</button>
+          </td>` : ''}
+        </tr>
+      `).join('');
+      // Load categories for select
+      const cats = await api('/categories');
+      categories = cats;
+      document.getElementById('item-cat').innerHTML = cats.map(c => `<option value="${c.slug}">${c.name}</option>`).join('');
+    }
+
+    document.getElementById('add-item').addEventListener('click', () => openItemModal());
+    document.getElementById('bulk-menu-btn').addEventListener('click', () => {
+      document.getElementById('bulk-menu-modal').classList.remove('hidden');
+    });
+    document.getElementById('bulk-menu-close').addEventListener('click', () => {
+      document.getElementById('bulk-menu-modal').classList.add('hidden');
+    });
+
+    // Категория
+    document.getElementById('add-category').addEventListener('click', () => {
+      document.getElementById('category-modal').classList.remove('hidden');
+    });
+    document.getElementById('category-close').addEventListener('click', () => {
+      document.getElementById('category-modal').classList.add('hidden');
+    });
+    document.getElementById('category-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const data = { slug: f.slug.value.trim(), name: f.name.value.trim(), sort_order: parseInt(f.sort_order.value) || 0 };
+      try {
+        await api('/categories', { method: 'POST', body: JSON.stringify(data) });
+        document.getElementById('category-modal').classList.add('hidden');
+        f.reset();
+        // Перезагружаем категории
+        categories = await api('/categories');
+        document.getElementById('item-cat').innerHTML = categories.map(c => `<option value="${c.slug}">${c.name}</option>`).join('');
+        loadMenu();
+      } catch (err) { alert(err.message); }
+    });
+
+    async function openItemModal(item = null) {
+      const modal = document.getElementById('item-modal');
+      const form = document.getElementById('item-form');
+      form.reset();
+      form.id.value = item ? item.id : '';
+      // Загружаем категории если ещё не загружены
+      if (categories.length === 0) {
+        try {
+          categories = await api('/categories');
+          document.getElementById('item-cat').innerHTML = categories.map(c => `<option value="${c.slug}">${c.name}</option>`).join('');
+        } catch (e) { console.error('Failed to load categories', e); }
+      }
+      if (item) {
+        form.name.value = item.name;
+        form.category_slug.value = item.category_slug;
+        form.price.value = item.price;
+        form.old_price.value = item.old_price || '';
+        form.description.value = item.description || '';
+        form.composition.value = item.composition || '';
+        form.weight.value = item.weight || '';
+        form.image_url.value = item.image_url || '';
+        form.source_url.value = item.source_url || '';
+        form.is_free.checked = !!item.is_free;
+        form.is_active.checked = !!item.is_active;
+        form.in_stock.checked = item.in_stock !== 0;
+        form.is_hit.checked = !!item.is_hit;
+        form.is_new.checked = !!item.is_new;
+        form.is_spicy.checked = !!item.is_spicy;
+        form.is_vegetarian.checked = !!item.is_vegetarian;
+        form.sort_order.value = item.sort_order || 0;
+        const preview = document.getElementById('item-photo-preview');
+        const imgSrc = item.image_local ? '/uploads/' + item.image_local : (item.image_url || '');
+        preview.innerHTML = imgSrc ? '<img src="' + imgSrc + '" style="max-width:150px;max-height:150px;border-radius:8px;margin-top:8px" alt="preview">' : '';
+      } else {
+        document.getElementById('item-photo-preview').innerHTML = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('item-modal').classList.add('hidden');
+    });
+
+    document.getElementById('item-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const data = {
+        name: f.name.value,
+        category_slug: f.category_slug.value,
+        price: parseInt(f.price.value),
+        old_price: f.old_price.value ? parseInt(f.old_price.value) : null,
+        description: f.description.value,
+        composition: f.composition.value,
+        weight: f.weight.value,
+        image_url: f.image_url.value,
+        source_url: f.source_url.value,
+        is_free: f.is_free.checked ? 1 : 0,
+        is_active: f.is_active.checked ? 1 : 0,
+        in_stock: f.in_stock.checked ? 1 : 0,
+        is_hit: f.is_hit.checked ? 1 : 0,
+        is_new: f.is_new.checked ? 1 : 0,
+        is_spicy: f.is_spicy.checked ? 1 : 0,
+        is_vegetarian: f.is_vegetarian.checked ? 1 : 0,
+        sort_order: parseInt(f.sort_order.value) || 0
+      };
+      const id = f.id.value;
+      const photoFile = f.photo && f.photo.files[0];
+
+      try {
+        if (photoFile) {
+          if (id) {
+            // Редактирование: сначала данные, потом фото
+            await api('/menu/' + id, { method: 'PUT', body: JSON.stringify(data) });
+            const formData = new FormData();
+            formData.append('photo', photoFile);
+            await fetch('/api/admin/menu/' + id + '/photo', {
+              method: 'POST',
+              headers: { 'Authorization': 'Bearer ' + (document.cookie.match('connect.sid=([^;]+)')?.[1] || '') },
+              body: formData,
+              credentials: 'include'
+            });
+          } else {
+            // Создание: сначала блюдо, потом фото
+            const created = await api('/menu', { method: 'POST', body: JSON.stringify(data) });
+            const formData = new FormData();
+            formData.append('photo', photoFile);
+            await fetch('/api/admin/menu/' + created.id + '/photo', {
+              method: 'POST',
+              headers: { 'Authorization': 'Bearer ' + (document.cookie.match('connect.sid=([^;]+)')?.[1] || '') },
+              body: formData,
+              credentials: 'include'
+            });
+          }
+        } else {
+          if (id) {
+            await api('/menu/' + id, { method: 'PUT', body: JSON.stringify(data) });
+          } else {
+            await api('/menu', { method: 'POST', body: JSON.stringify(data) });
+          }
+        }
+      } catch (err) {
+        alert(err.message || 'Ошибка сохранения');
+        return;
+      }
+
+      document.getElementById('item-modal').classList.add('hidden');
+      f.reset();
+      document.getElementById('item-photo-preview').innerHTML = '';
+      loadMenu();
+    });
+
+    window.editItem = async (id) => {
+      const items = await api('/menu');
+      const item = items.find(i => i.id === id);
+      if (item) openItemModal(item);
+    };
+
+    window.delItem = async (id) => {
+      if (!confirm('Удалить?')) return;
+      await api('/menu/' + id, { method: 'DELETE' });
+      loadMenu();
+    };
+
+    window.toggleStock = async (id, val) => {
+      try {
+        const items = await api('/menu');
+        const item = items.find(i => i.id === id);
+        await api('/menu/' + id, {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: item.name, category_slug: item.category_slug, price: item.price,
+            old_price: item.old_price, description: item.description,
+            composition: item.composition, weight: item.weight,
+            image_url: item.image_url, source_url: item.source_url,
+            is_free: item.is_free, is_active: item.is_active,
+            in_stock: val ? 1 : 0,
+            sort_order: item.sort_order
+          })
+        });
+        loadMenu();
+      } catch (err) { alert(err.message || 'Ошибка'); }
+    };
+
+    // Массовое обновление выделенных позиций
+    document.getElementById('menu-select-all').addEventListener('click', function () {
+      document.querySelectorAll('.menu-row-check').forEach(c => c.checked = this.checked);
+    });
+    document.getElementById('bulk-menu-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const checked = document.querySelectorAll('.menu-row-check:checked');
+      if (!checked.length) { alert('Выберите позиции'); return; }
+      const data = { updates: Array.from(checked).map(cb => ({ id: parseInt(cb.dataset.id, 10), in_stock: document.getElementById('bulk-in-stock').checked ? 1 : 0 })) };
+      try {
+        await api('/menu/bulk', { method: 'POST', body: JSON.stringify(data) });
+        document.getElementById('bulk-menu-modal').classList.add('hidden');
+        loadMenu();
+      } catch (err) { alert(err.message || 'Ошибка'); }
+    });
+
+    // СОТРУДНИКИ
+    const PERM_LABELS = {
+      menu_view: 'Меню — просмотр', menu_edit: 'Меню — изменение',
+      orders_view: 'Заказы — просмотр', orders_edit: 'Заказы — изменение',
+      kitchen: 'Кухня', delivery: 'Доставка (курьер)', zones_edit: 'Зоны доставки',
+      stats_view: 'Статистика', promo_edit: 'Промокоды',
+      reviews_moderate: 'Модерация отзывов', settings_edit: 'Настройки',
+      staff_manage: 'Сотрудники', logs_view: 'Логи админа'
+    };
+    let permTargetId = null;
+
+    async function loadStaff() {
+      const tbody = document.querySelector('#staff-table tbody');
+      const staff = await api('/staff');
+      tbody.innerHTML = staff.map(s => {
+        const allowed = Object.keys(PERM_LABELS).filter(k => s.effective && s.effective[k]);
+        return `
+        <tr>
+          <td>${s.username}</td>
+          <td>${s.role}</td>
+          <td>${s.is_active ? 'Да' : 'Нет'}</td>
+          <td><small>${allowed.length ? allowed.map(k => PERM_LABELS[k]).join(', ') : 'нет прав'}</small></td>
+          <td>${s.created_at}</td>
+          <td>
+            <button class="btn-sm" onclick="openPerms(${s.id}, '${s.username}')">🔑 Права</button>
+            <button class="btn-sm" onclick="editStaff(${s.id}, '${s.username}', '${s.role}', ${s.is_active})">✏️</button>
+            ${s.is_active ? `<button class="btn-sm btn-del" onclick="delStaff(${s.id}, this)">🗑️</button>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    window.openPerms = async (id, username) => {
+      permTargetId = id;
+      document.getElementById('perm-user').textContent = username;
+      const staff = await api('/staff');
+      const target = staff.find(s => s.id === id);
+      const perms = target ? (target.effective || {}) : {};
+      const list = document.getElementById('perm-list');
+      list.innerHTML = Object.keys(PERM_LABELS).map(k => `
+        <label style="display:flex;align-items:center;gap:8px;padding:6px;border:1px solid #2a2a2e;border-radius:6px">
+          <input type="checkbox" data-perm="${k}" ${perms[k] ? 'checked' : ''} style="width:auto;margin:0">
+          <span>${esc(PERM_LABELS[k])}</span>
+        </label>`).join('');
+      document.getElementById('perm-modal').classList.remove('hidden');
+    };
+    window.editStaff = async (id, username, role, isActive) => {
+      const nrole = prompt('Роль (owner/admin/manager/cook/courier):', role);
+      if (!nrole) return;
+      const active = prompt('Активен? (да/нет):', isActive ? 'да' : 'нет');
+      try {
+        await api('/staff/' + id, {
+          method: 'PUT',
+          body: JSON.stringify({ role: nrole, is_active: active === 'да' ? 1 : 0 })
+        });
+        loadStaff();
+      } catch (err) { alert(err.message || 'Ошибка'); }
+    };
+    window.delStaff = async (id, btn) => {
+      if (!confirm('Удалить сотрудника?')) return;
+      if (btn) { btn.disabled = true; btn.textContent = '…'; }
+      try { await api('/staff/' + id, { method: 'DELETE' }); loadStaff(); }
+      catch (err) {
+        if (btn) { btn.disabled = false; btn.textContent = '🗑️'; }
+        alert(err.message || 'Ошибка');
+      }
+    };
+
+    document.getElementById('perm-close').addEventListener('click', () => {
+      document.getElementById('perm-modal').classList.add('hidden');
+    });
+    document.getElementById('perm-save').addEventListener('click', async () => {
+      if (!permTargetId) return;
+      const perms = {};
+      document.querySelectorAll('#perm-list input[data-perm]').forEach(cb => { perms[cb.dataset.perm] = cb.checked; });
+      try {
+        await api('/staff/' + permTargetId, { method: 'PUT', body: JSON.stringify({ permissions: perms }) });
+        document.getElementById('perm-modal').classList.add('hidden');
+        loadStaff();
+      } catch (err) { alert(err.message || 'Ошибка сохранения прав'); }
+    });
+
+    // МОДЕРАЦИЯ ОТЗЫВОВ
+    async function loadReviewsMod() {
+      const reviews = await api('/reviews/pending');
+      const el = document.getElementById('reviews-pending');
+      if (!reviews.length) { el.innerHTML = '<p class="hint">Нет отзывов на модерации.</p>'; return; }
+      el.innerHTML = '<table><thead><tr><th>Блюдо</th><th>Пользователь</th><th>Оценка</th><th>Текст</th><th>Действия</th></tr></thead><tbody></tbody></table>';
+      const tbody = el.querySelector('tbody');
+      tbody.innerHTML = reviews.map(r => `
+        <tr>
+          <td>${esc(r.menu_item_name)}</td>
+          <td>${esc(r.user_name)}</td>
+          <td>${r.rating}</td>
+          <td>${esc(r.text)}</td>
+          <td>
+            <button class="btn-sm" onclick="modReview(${r.id}, 1, this)">Одобрить</button>
+            <button class="btn-sm btn-del" onclick="modReview(${r.id}, 0, this)">Отклонить</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    window.modReview = async (id, approved, btn) => {
+      if (btn) { btn.disabled = true; btn.textContent = 'Сохраняем…'; }
+      try {
+        await api('/reviews/' + id + '/approve', { method: 'PUT', body: JSON.stringify({ approved }) });
+        loadReviewsMod();
+      } catch (err) {
+        if (btn) { btn.disabled = false; btn.textContent = approved ? 'Одобрить' : 'Отклонить'; }
+        alert(err.message || 'Ошибка');
+      }
+    };
+
+    document.getElementById('staff-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      try { await api('/staff', { method: 'POST', body: JSON.stringify({ username: f.username.value, password: f.password.value, role: f.role.value }) }); f.reset(); loadStaff(); }
+      catch (err) { alert(err.message || 'Ошибка'); }
+    });
+
+    // ПРОМОКОДЫ (обновлённые)
+    async function loadPromo() {
+      const tbody = document.querySelector('#promo-table tbody');
+      const codes = await api('/promo-codes');
+      tbody.innerHTML = codes.map(c => `
+        <tr>
+          <td>${c.code}</td>
+          <td>${c.discount_type === 'percent' ? '%' : '₽'}</td>
+          <td>${c.discount_value}</td>
+          <td>${c.min_order || 0}</td>
+          <td>${c.max_discount || '—'}</td>
+          <td>${c.uses_count}${c.per_user_limit ? ' /' + c.per_user_limit : ''}</td>
+          <td>${c.is_active ? 'Да' : 'Нет'}</td>
+          <td>
+            <button class="btn-sm btn-edit" onclick="editPromo(${c.id})">✏️</button>
+            <button class="btn-sm btn-del" onclick="delPromo(${c.id})">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ORDERS
+    const STATUS_LABELS = {
+      new: 'Новый',
+      confirmed: 'Принят в работу',
+      preparing: 'Готовится',
+      delivering: 'Доставляется',
+      completed: 'Готов',
+      cancelled: 'Отменён'
+    };
+
+    const STATUS_COLORS = {
+      new: 'var(--accent)',
+      confirmed: 'var(--accent-ink)',
+      preparing: 'var(--warn)',
+      delivering: 'var(--accent-ink)',
+      completed: 'var(--sage)',
+      cancelled: 'var(--err)'
+    };
+
+    async function loadOrders() {
+      try {
+        const orders = (await api('/orders')).filter(o => o.status !== 'cancelled');
+        const tbody = document.querySelector('#orders-table tbody');
+        tbody.innerHTML = orders.map(o => `
+          <tr>
+            <td>${o.order_number}</td>
+            <td>${new Date(o.created_at).toLocaleString('ru')}</td>
+            <td>${o.delivery_address}</td>
+            <td>${o.total_amount} ₽</td>
+            <td><span class="tag status-${o.status}" style="background:${STATUS_COLORS[o.status]||''};color:${o.status==='completed'||o.status==='cancelled'?'#fff':''}">${STATUS_LABELS[o.status]||o.status}</span></td>
+            <td>
+              <select onchange="setStatus(${o.id}, this.value)" style="font-size:.8rem;padding:4px">
+                <option value="new" ${o.status==='new'?'selected':''}>Новый</option>
+                <option value="confirmed" ${o.status==='confirmed'?'selected':''}>Принят в работу</option>
+                <option value="preparing" ${o.status==='preparing'?'selected':''}>Готовится</option>
+                <option value="delivering" ${o.status==='delivering'?'selected':''}>Доставляется</option>
+                <option value="completed" ${o.status==='completed'?'selected':''}>Готов</option>
+                <option value="cancelled" ${o.status==='cancelled'?'selected':''}>Отменён</option>
+              </select>
+              ${o.status==='new'||o.status==='confirmed'?`<button class="btn-sm btn-del" onclick="cancelOrder(${o.id})" style="margin-left:6px">Отмена</button>`:''}
+              <button class="btn-sm btn-edit" onclick="openOrderDetail(${o.id})" style="margin-left:6px">Детали</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        alert('Ошибка загрузки заказов: ' + e.message);
+      }
+    }
+
+    // КУХНЯ
+    async function loadKitchen() {
+      try {
+        const res = await fetch('/api/kitchen/orders', { credentials: 'include', headers: { 'Content-Type': 'application/json' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const orders = await res.json();
+        const container = document.getElementById('kitchen-orders-container');
+        if (!orders.length) {
+          container.innerHTML = '<div class="empty">Новых заказов нет</div>';
+          kitchenKnownIds.clear();
+          return;
+        }
+        const newIds = orders.filter(o => !kitchenKnownIds.has(o.id)).map(o => o.id);
+        if (kitchenKnownIds.size > 0 && newIds.length > 0) kitchenBeep();
+        orders.forEach(o => kitchenKnownIds.add(o.id));
+        container.innerHTML = orders.map(o => {
+          const itemsHtml = (o.items || []).map(i => `<div class="order-item">• ${esc(i.name_snapshot)} ×${i.quantity}</div>`).join('');
+          const total = (o.items || []).reduce((s, i) => s + i.price_at_order * i.quantity, 0);
+          const mins = Math.max(0, Math.floor((Date.now() - new Date(o.created_at).getTime()) / 60000));
+          const late = mins >= 25 && o.status !== 'completed';
+          const details = [o.apartment && 'кв. ' + o.apartment, o.entrance && 'под. ' + o.entrance, o.floor && 'эт. ' + o.floor, o.intercom && 'дом. ' + o.intercom].filter(Boolean).join(', ');
+          return `<div class="order-card ${o.status} ${late ? 'overdue' : ''}">
+            <div class="order-number">#${esc(o.order_number)}</div>
+            <div class="order-customer">${esc(o.customer_name)} · ${esc(o.customer_phone)}</div>
+            <div class="order-addr">${(o.delivery_type === 'pickup' ? 'Самовывоз' : esc(o.delivery_address))}${details ? ' (' + esc(details) + ')' : ''}</div>
+            ${o.requested_delivery_at ? '<div class="order-scheduled">Ко времени: ' + esc(o.requested_delivery_at) + '</div>' : ''}
+            <div class="order-items">${itemsHtml}</div>
+            <div style="font-weight:700;margin-bottom:8px">${money(total)}</div>
+            <div class="order-actions">
+              ${o.status === 'new' ? '<button class="btn-new" onclick="kitchenSetStatus(' + o.id + ',\'confirmed\')">Подтвердить</button>' : ''}
+              ${o.status === 'confirmed' ? '<button class="btn-preparing" onclick="kitchenSetStatus(' + o.id + ',\'preparing\')">В работу</button>' : ''}
+              ${o.status === 'preparing' ? '<button class="btn-delivering" onclick="kitchenSetStatus(' + o.id + ',\'delivering\')">Доставляется</button>' : ''}
+            </div>
+            <div class="order-time">${new Date(String(o.created_at).replace(' ', 'T')).toLocaleString('ru-RU')} · <span class="order-timer${late ? ' late' : ''}">${mins} мин</span></div>
+          </div>`;
+        }).join('');
+      } catch (e) {
+        document.getElementById('kitchen-orders-container').innerHTML = '<div class="empty">Ошибка загрузки: ' + esc(e.message) + '</div>';
+      }
+    }
+
+    window.kitchenSetStatus = async (id, status) => {
+      try {
+        const res = await fetch('/api/kitchen/orders/' + id + '/status', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        loadKitchen();
+      } catch (e) {
+        alert(e.message || 'Ошибка');
+      }
+    };
+
+    window.setStatus = async (id, status) => {
+      try {
+        await api('/orders/' + id + '/status', { method: 'PUT', body: JSON.stringify({ status }) });
+        loadOrders();
+      } catch (e) {
+        alert('Не удалось сменить статус: ' + e.message);
+        loadOrders();
+      }
+    };
+
+    window.cancelOrder = async (id) => {
+      if (!confirm('Отменить заказ?')) return;
+      try {
+        const res = await fetch('/api/orders/' + id + '/cancel', { method: 'POST', credentials: 'include' });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || 'Не удалось отменить заказ');
+        }
+        await loadOrders();
+      } catch (e) {
+        alert('Не удалось отменить заказ: ' + e.message);
+      }
+    };
+
+    // ORDER DETAIL MODAL
+    async function openOrderDetail(id) {
+      const order = await api('/orders/' + id);
+      const modal = document.getElementById('order-detail-modal');
+      const form = document.getElementById('order-detail-form');
+      form.id.value = order.id;
+      form.order_number.value = order.order_number;
+      form.customer_name.value = order.customer_name;
+      form.customer_phone.value = order.customer_phone;
+      form.delivery_address.value = order.delivery_address;
+      form.comment.value = order.comment || '';
+      form.status.value = order.status;
+      const itemsHtml = (order.items||[]).map(i => `<li>${esc(i.name_snapshot)} ×${i.quantity} — ${money(i.price_at_order*i.quantity)}</li>`).join('');
+      document.getElementById('order-detail-items').innerHTML = itemsHtml || '<li>—</li>';
+      document.getElementById('order-detail-total').textContent = money(order.total_amount);
+      document.getElementById('order-detail-payment').textContent = order.payment_method;
+      document.getElementById('order-detail-payment-status').textContent = order.payment_status;
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('order-detail-close').addEventListener('click', () => {
+      document.getElementById('order-detail-modal').classList.add('hidden');
+    });
+
+    document.getElementById('order-detail-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const id = f.id.value;
+      await api('/orders/' + id + '/status', { method: 'PUT', body: JSON.stringify({ status: f.status.value }) });
+      await api('/addresses/' + id, { method: 'PUT', body: JSON.stringify({ name: f.customer_name.value, address: f.delivery_address.value }) });
+      alert('Обновлено');
+      document.getElementById('order-detail-modal').classList.add('hidden');
+      loadOrders();
+    });
+
+    // ZONES
+    async function loadZones() {
+      const zones = await api('/delivery-zones/all');
+      const tbody = document.querySelector('#zones-table tbody');
+      tbody.innerHTML = zones.map(z => `
+        <tr>
+          <td>${z.name}</td>
+          <td>${z.description || ''}</td>
+          <td>${z.price} ₽</td>
+          <td>${z.free_from} ₽</td>
+          <td>
+            <button class="btn-sm btn-edit" onclick="editZone(${z.id})">✏️</button>
+            <button class="btn-sm btn-del" onclick="delZone(${z.id})">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('add-zone').addEventListener('click', () => openZoneModal());
+
+    function openZoneModal(zone = null) {
+      const modal = document.getElementById('zone-modal');
+      const form = document.getElementById('zone-form');
+      form.reset();
+      form.id.value = zone ? zone.id : '';
+      if (zone) {
+        form.name.value = zone.name;
+        form.description.value = zone.description || '';
+        form.price.value = zone.price;
+        form.free_from.value = zone.free_from;
+        form.is_active.checked = !!zone.is_active;
+        form.sort_order.value = zone.sort_order || 0;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('zone-close').addEventListener('click', () => {
+      document.getElementById('zone-modal').classList.add('hidden');
+    });
+
+    document.getElementById('zone-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const data = {
+        name: f.name.value,
+        description: f.description.value,
+        price: parseInt(f.price.value) || 0,
+        free_from: parseInt(f.free_from.value) || 0,
+        is_active: f.is_active.checked ? 1 : 0,
+        sort_order: parseInt(f.sort_order.value) || 0
+      };
+      const id = f.id.value;
+      if (id) {
+        await api('/delivery-zones/' + id, { method: 'PUT', body: JSON.stringify(data) });
+      } else {
+        await api('/delivery-zones', { method: 'POST', body: JSON.stringify(data) });
+      }
+      document.getElementById('zone-modal').classList.add('hidden');
+      loadZones();
+    });
+
+    window.editZone = async (id) => {
+      const zones = await api('/delivery-zones/all');
+      const zone = zones.find(z => z.id === id);
+      if (zone) openZoneModal(zone);
+    };
+
+    window.delZone = async (id) => {
+      if (!confirm('Удалить зону?')) return;
+      await api('/delivery-zones/' + id, { method: 'DELETE' });
+      loadZones();
+    };
+
+    // SETTINGS
+    async function loadSettings() {
+      const s = await api('/settings');
+      const form = document.getElementById('settings-form');
+      for (const [key, value] of Object.entries(s)) {
+        const input = form.querySelector(`[name="${key}"]`);
+        if (input) input.value = value;
+      }
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      const data = {};
+      for (const input of form.querySelectorAll('input,select')) {
+        data[input.name] = input.value;
+      }
+      await api('/settings', { method: 'PUT', body: JSON.stringify(data) });
+      alert('Сохранено');
+    });
+
+    document.getElementById('password-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      try {
+        await api('/change-password', {
+          method: 'POST',
+          body: JSON.stringify({ old_password: f.old_password.value, new_password: f.new_password.value })
+        });
+        alert('Пароль изменён');
+        f.reset();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    // STATS
+    async function loadStats() {
+      try {
+        const s = await api('/stats');
+        document.getElementById('stat-revenue-today').textContent = money(s.revenue.today);
+        document.getElementById('stat-revenue-week').textContent = money(s.revenue.week);
+        document.getElementById('stat-revenue-month').textContent = money(s.revenue.month);
+        document.getElementById('stat-orders-all').textContent = s.orders.all;
+        const tbody = document.querySelector('#stats-top-items tbody');
+        tbody.innerHTML = (s.topItems || []).map(i => `
+          <tr>
+            <td>${i.name}</td>
+            <td>${i.qty}</td>
+            <td>${money(i.revenue)}</td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        alert('Ошибка загрузки статистики: ' + e.message);
+      }
+    }
+
+    document.getElementById('export-stats').addEventListener('click', async function () {
+      const btn = this;
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Выгружаем…';
+      try {
+        const res = await fetch('/api/admin/stats/export', { credentials: 'include' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const match = res.headers.get('Content-Disposition')?.match(/filename="?([^";]+)"?/);
+        a.download = match ? match[1] : 'smolroll_stats.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        alert('Не удалось выгрузить статистику: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    });
+
+    function money(n){ return new Intl.NumberFormat('ru-RU').format(n||0)+' ₽'; }
+
+    // PROMO CODES
+    async function loadPromo() {
+      try {
+        const codes = await api('/promo-codes');
+        const tbody = document.querySelector('#promo-table tbody');
+        tbody.innerHTML = codes.map(c => `
+          <tr>
+            <td>${c.code}</td>
+            <td>${c.discount_type === 'percent' ? '%' : '₽'}</td>
+            <td>${c.discount_value}</td>
+            <td>${c.min_order || 0}</td>
+            <td>${c.max_discount || '—'}</td>
+            <td>${c.uses_count}${c.uses_limit ? '/'+c.uses_limit : ''}</td>
+            <td>${c.is_active ? 'Да' : 'Нет'}</td>
+            <td>
+              <button class="btn-sm btn-edit" onclick="editPromo(${c.id})">✏️</button>
+              <button class="btn-sm btn-del" onclick="delPromo(${c.id})">🗑️</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        alert('Ошибка загрузки промокодов: ' + e.message);
+      }
+    }
+
+    document.getElementById('add-promo').addEventListener('click', () => {
+      const form = document.getElementById('promo-form');
+      form.reset();
+      form.elements.namedItem('id').value = '';
+      document.getElementById('promo-modal').classList.remove('hidden');
+    });
+    document.getElementById('promo-close').addEventListener('click', () => {
+      document.getElementById('promo-modal').classList.add('hidden');
+    });
+    document.getElementById('promo-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const data = {
+        code: f.code.value,
+        discount_type: f.discount_type.value,
+        discount_value: parseInt(f.discount_value.value),
+        min_order: parseInt(f.min_order.value) || 0,
+        max_discount: f.max_discount.value ? parseInt(f.max_discount.value) : null,
+        active_until: null,
+        uses_limit: f.uses_limit.value ? parseInt(f.uses_limit.value) : null,
+        is_active: f.is_active.checked ? 1 : 0
+      };
+      const id = f.elements.namedItem('id').value;
+      if (id) {
+        await api('/promo-codes/' + id, { method: 'PUT', body: JSON.stringify(data) });
+      } else {
+        await api('/promo-codes', { method: 'POST', body: JSON.stringify(data) });
+      }
+      document.getElementById('promo-modal').classList.add('hidden');
+      f.reset();
+      loadPromo();
+    });
+    window.editPromo = async (id) => {
+      const codes = await api('/promo-codes');
+      const c = codes.find(x => x.id === id);
+      if (!c) return;
+      const f = document.getElementById('promo-form');
+      f.elements.namedItem('id').value = c.id;
+      f.code.value = c.code;
+      f.discount_type.value = c.discount_type;
+      f.discount_value.value = c.discount_value;
+      f.min_order.value = c.min_order || 0;
+      f.max_discount.value = c.max_discount || '';
+      f.uses_limit.value = c.uses_limit || '';
+      f.is_active.checked = c.is_active === 1;
+      document.getElementById('promo-modal').classList.remove('hidden');
+    };
+    window.delPromo = async (id) => {
+      if (!confirm('Удалить промокод?')) return;
+      await api('/promo-codes/' + id, { method: 'DELETE' });
+      loadPromo();
+    };
+
+    // LOGS
+    async function loadLogs() {
+      try {
+        const logs = await api('/logs');
+        const tbody = document.querySelector('#logs-table tbody');
+        tbody.innerHTML = logs.map(l => `
+          <tr>
+            <td>${l.created_at}</td>
+            <td>${l.username || '—'}</td>
+            <td>${l.action}</td>
+            <td>${l.entity || '—'}</td>
+            <td>${l.entity_id || '—'}</td>
+            <td>${l.details || '—'}</td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        alert('Ошибка загрузки логов: ' + e.message);
+      }
+    }
+
+    function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    let kitchenPollTimer = null;
+    function startKitchenPoll(){
+      if(kitchenPollTimer) clearInterval(kitchenPollTimer);
+      kitchenPollTimer = setInterval(loadKitchen, 10000);
+    }
+    function stopKitchenPoll(){
+      if(kitchenPollTimer){ clearInterval(kitchenPollTimer); kitchenPollTimer = null; }
+    }
+    const origLoadView = loadView;
+    loadView = function(view){
+      origLoadView(view);
+      if(view === 'kitchen') startKitchenPoll(); else stopKitchenPoll();
+    };
+
+    // Кнопка звука кухни
+    const kitchenSoundBtn = document.getElementById('kitchen-sound-toggle');
+    if(kitchenSoundBtn){
+      kitchenSoundBtn.addEventListener('click', function(){
+        kitchenSoundOn = !kitchenSoundOn;
+        kitchenSoundBtn.textContent = kitchenSoundOn ? '🔔 Звук: вкл' : '🔕 Звук: выкл';
+        if(kitchenSoundOn) kitchenBeep();
+      });
+    }
+  </script>
+
+</body>
+</html>

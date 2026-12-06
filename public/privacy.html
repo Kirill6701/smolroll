@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика обработки персональных данных — SmolRoll</title>
+  <meta name="description" content="Политика обработки персональных данных SmolRoll: цели, состав, хранение и права пользователя.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="legal.css">
+</head>
+<body>
+  <a class="skip-link" href="#document">К документу</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/"><span class="brand-mark">S</span><span>SmolRoll<small>доставка суши и пиццы · Смоленск</small></span></a>
+      <a class="home-link" href="/">На главную →</a>
+    </div>
+    <div class="shell">
+      <nav class="legal-nav" aria-label="Правовые документы">
+        <a href="privacy.html" aria-current="page">Персональные данные</a>
+        <a href="offer.html">Публичная оферта</a>
+        <a href="returns.html">Возврат и жалобы</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Документы</p>
+      <h1>Политика обработки <span>персональных данных</span></h1>
+      <p class="lead">Документ описывает, какие данные SmolRoll получает при регистрации и оформлении заказа, зачем они нужны, как хранятся и как вы можете управлять ими.</p>
+      <div class="admin-note"><p><strong>Перед запуском продаж</strong> продавец заполняет реквизиты в админ-панели (Настройки). Пустые поля отмечены как «Уточняется у продавца».</p></div>
+    </section>
+
+    <div class="document-layout">
+      <aside class="toc">
+        <p class="toc-title">Содержание</p>
+        <nav>
+          <a href="#s1">Оператор</a>
+          <a href="#s2">Состав данных</a>
+          <a href="#s3">Цели обработки</a>
+          <a href="#s4">Правовые основания</a>
+          <a href="#s5">Хранение и защита</a>
+          <a href="#s6">Передача третьим лицам</a>
+          <a href="#s7">Cookies</a>
+          <a href="#s8">Права пользователя</a>
+          <a href="#s9">Отзыв согласия</a>
+        </nav>
+      </aside>
+
+      <article class="legal-document" id="document">
+        <section class="legal-section" id="s1">
+          <h2>Оператор персональных данных</h2>
+          <p>Оператором персональных данных является <span class="inline-value" data-setting="legal_name">Уточняется у продавца</span>.</p>
+          <dl class="details-grid">
+            <div><dt>ИНН</dt><dd data-setting="legal_inn">Уточняется у продавца</dd></div>
+            <div><dt>ОГРН / ОГРНИП</dt><dd data-setting="legal_ogrn">Уточняется у продавца</dd></div>
+            <div class="wide"><dt>Адрес</dt><dd data-setting="legal_address">Уточняется у продавца</dd></div>
+            <div><dt>Телефон поддержки</dt><dd data-setting="support_phone">Уточняется у продавца</dd></div>
+            <div><dt>E-mail поддержки</dt><dd data-setting="support_email">Уточняется у продавца</dd></div>
+          </dl>
+        </section>
+
+        <section class="legal-section" id="s2">
+          <h2>Какие данные обрабатываются</h2>
+          <ul>
+            <li>Имя и номер телефона — при регистрации и оформлении заказа.</li>
+            <li>Адрес доставки, квартира, подъезд, этаж, домофон и комментарий курьеру.</li>
+            <li>Состав заказа, выбранный способ получения и оплаты, промокоды.</li>
+            <li>Сохранённые адреса и история заказов в личном кабинете.</li>
+            <li>Технические данные: cookie сессии, IP-адрес и журналы безопасности сервера.</li>
+            <li>Идентификаторы Telegram/VK и настройки уведомлений — только при вашей подписке.</li>
+          </ul>
+          <p>Пароли хранятся исключительно в виде криптографического хеша (bcrypt). Данные банковских карт на сайте не вводятся и не хранятся: онлайн-оплата выполняется на защищённой странице платёжного провайдера.</p>
+        </section>
+
+        <section class="legal-section" id="s3">
+          <h2>Цели обработки</h2>
+          <ul>
+            <li>Регистрация и авторизация в личном кабинете.</li>
+            <li>Приём, приготовление, доставка и сопровождение заказов.</li>
+            <li>Информирование о статусе заказа по SMS, Telegram или VK при включённой подписке.</li>
+            <li>Бухгалтерский и налоговый учёт, исполнение требований 54-ФЗ.</li>
+            <li>Обработка обращений, жалоб и возвратов.</li>
+            <li>Обеспечение безопасности сервиса и предотвращение мошенничества.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s4">
+          <h2>Правовые основания</h2>
+          <p>Обработка выполняется на основании ст. 6 Федерального закона № 152-ФЗ «О персональных данных»: вашего согласия (регистрация, подписка на уведомления), исполнения договора купли-продажи (заказ) и требований законодательства РФ (учёт и отчётность).</p>
+        </section>
+
+        <section class="legal-section" id="s5">
+          <h2>Хранение и защита</h2>
+          <p>Данные хранятся в базе SQLite на сервере продавца с ограниченным доступом. Применяются хеширование паролей, httpOnly-сессионные cookie, HTTPS в production, разграничение прав сотрудников и резервное копирование базы.</p>
+          <p>Сроки хранения: данные заказов — в течение сроков, установленных законодательством РФ для учётных документов; данные аккаунта — до удаления аккаунта или отзыва согласия, если иное не требуется по закону.</p>
+        </section>
+
+        <section class="legal-section" id="s6">
+          <h2>Передача третьим лицам</h2>
+          <ul>
+            <li>Платёжному провайдеру (ЮKassa) — для проведения оплаты и фискализации чека.</li>
+            <li>Службе доставки/курьеру — только данные, необходимые для доставки.</li>
+            <li>Провайдерам SMS, Telegram, VK — при отправке уведомлений, если вы их включили.</li>
+            <li>Государственным органам — по законным требованиям.</li>
+          </ul>
+          <p>Продажа персональных данных третьим лицам не производится.</p>
+        </section>
+
+        <section class="legal-section" id="s7">
+          <h2>Cookies</h2>
+          <p>Используется техническая cookie сессии (httpOnly, SameSite=Lax) для авторизации и работы корзины/личного кабинета. Она не содержит пароля и не предназначена для рекламного трекинга. Срок действия сессии — 24 часа.</p>
+        </section>
+
+        <section class="legal-section" id="s8">
+          <h2>Ваши права</h2>
+          <ul>
+            <li>Получать сведения об обработке ваших данных.</li>
+            <li>Требовать уточнения, блокирования или удаления неточных данных.</li>
+            <li>Отзывать согласие на обработку и на уведомления.</li>
+            <li>Обжаловать действия оператора в Роскомнадзоре или в суде.</li>
+          </ul>
+          <p>Настройки уведомлений можно изменить в личном кабинете в любой момент.</p>
+        </section>
+
+        <section class="legal-section" id="s9">
+          <h2>Отзыв согласия и контакты</h2>
+          <p>Для отзыва согласия, удаления аккаунта или уточнения данных направьте запрос на <span class="inline-value" data-setting="support_email">Уточняется у продавца</span> или позвоните <span class="inline-value" data-setting="support_phone">Уточняется у продавца</span>. Запрос рассматривается в срок до 10 рабочих дней.</p>
+          <a class="crosslink" href="returns.html">Порядок возврата и подачи жалоб →</a>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="footer-brand" href="/">SmolRoll</a><p>Доставка суши и пиццы в Смоленске · <span data-setting="delivery_hours">ежедневно 11:00–22:00</span></p></div>
+      <nav class="footer-nav" aria-label="Документы">
+        <a href="privacy.html">Персональные данные</a>
+        <a href="offer.html">Оферта</a>
+        <a href="returns.html">Возврат</a>
+      </nav>
+    </div>
+  </footer>
+  <noscript><p class="noscript-note">Реквизиты подставляются из настроек магазина при включённом JavaScript.</p></noscript>
+  <script src="legal.js" defer></script>
+</body>
+</html>

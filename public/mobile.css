@@ -1,0 +1,111 @@
+/* Мобильная адаптация SmolRoll (загружается последним) */
+@media (max-width: 880px) {
+  .hd-in { gap: 8px; padding-inline: 10px; }
+  .brand small { display: none; }
+  .brand { font-size: .95rem; }
+  .hd-cta { padding: 8px 12px; font-size: .8rem; }
+  .icon-btn, .cart-btn { width: 38px; height: 38px; padding: 7px; }
+
+  /* Сначала текст, потом картинка */
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .hero-copy { order: 1 !important; max-width: 100% !important; }
+  .hero-visual { order: 2 !important; }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 8.5vw, 3.2rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.045em !important;
+    overflow-wrap: anywhere;
+  }
+  .hero h1 span { display: block; }
+  .hero-sub { font-size: .88rem !important; }
+  .hero-cta { flex-direction: column; align-items: stretch !important; }
+  .hero-cta .btn, .hero-phone { width: 100% !important; text-align: center; }
+  .hero-facts { gap: 6px !important; }
+  .hero-facts li { padding: 9px 6px !important; }
+  .hero-facts strong { font-size: .9rem !important; }
+  .hero-facts span { font-size: .62rem !important; }
+
+  .hero-visual { height: 310px !important; margin: 18px auto 4px !important; width: 100% !important; }
+  .hero-dish-main { top: 12px !important; right: 16px !important; bottom: 16px !important; left: 16px !important; }
+  .hero-dish-top, .hero-dish-bottom { display: none !important; }
+  .hero-seal { width: 70px !important; height: 70px !important; right: 0 !important; bottom: 12px !important; }
+  .hero-seal span { font-size: .75rem !important; }
+  .hero-seal small { font-size: .44rem !important; }
+  .hero-dish-info { font-size: .7rem !important; padding: 8px !important; }
+
+  .section { padding: 38px 0 !important; }
+  .sec-head h2 { font-size: 1.45rem !important; }
+  .sec-sub, .lead, .hint { font-size: .86rem !important; }
+
+  /* Категории — горизонтальная прокрутка вместо 4 рядов */
+  .submenu {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px !important;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .submenu::-webkit-scrollbar { display: none; }
+  .submenu .tab { flex: 0 0 auto !important; padding: 8px 12px !important; font-size: .82rem !important; }
+
+  .menu-tools { padding: 8px !important; gap: 8px !important; }
+  .menu-search input { padding: 9px 12px !important; font-size: .9rem !important; }
+
+  .promo-grid, .order-grid, .contact-grid, .two-col {
+    grid-template-columns: 1fr !important;
+  }
+  .promo-hero h3 { font-size: 1.05rem !important; }
+  .promo { padding: 14px !important; }
+  .order-card::after { display: none; }
+  .contact-card { padding: 14px !important; }
+
+  .footer-in { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .footer-meta { font-size: .78rem !important; }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .card { border-radius: 10px !important; }
+  .card-media { aspect-ratio: 1 / 1 !important; }
+  .card-body { padding: 8px !important; gap: 4px !important; }
+  .card-title { font-size: .86rem !important; line-height: 1.2 !important; }
+  .card-cat { font-size: .66rem !important; }
+  .card-meta { font-size: .68rem !important; }
+  .card-price .price { font-size: .92rem !important; }
+  .card-actions .btn { width: 100% !important; padding: 7px 4px !important; font-size: .74rem !important; }
+  .menu-badges-wrap { left: 4px !important; right: 4px !important; bottom: 4px !important; gap: 3px !important; }
+  .menu-badge { font-size: .55rem !important; padding: 1px 4px !important; }
+
+  .hero-facts li { display: block !important; text-align: center; }
+  .hero-facts span { margin-top: 3px !important; }
+
+  .drawer { width: 100vw !important; max-height: 94dvh !important; border-radius: 16px 16px 0 0 !important; }
+  .drawer-foot { padding: 12px 14px 18px !important; max-height: none !important; }
+  .order-form fieldset.order-step { padding: 10px !important; }
+  .order-form input, .order-form select, .order-form textarea { width: 100% !important; font-size: 16px !important; }
+  .order-form .address-details { grid-template-columns: 1fr 1fr !important; }
+  #order-nav { flex-direction: column !important; }
+  #order-nav button { width: 100% !important; }
+  .cart-summary-row { font-size: .84rem !important; }
+  #promo-code-input { display: block; width: 100% !important; margin-top: 6px; }
+  #apply-promo { width: 100% !important; margin-top: 6px; }
+}
+
+@media (max-width: 360px) {
+  .grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+  .card-title { font-size: .8rem !important; }
+  .hero h1 { font-size: 1.8rem !important; }
+  .brand { font-size: .88rem !important; }
+  .hd-cta { padding: 7px 9px !important; font-size: .74rem !important; }
+}
+
+/* Защита от горизонтальной прокрутки */
+@media (max-width: 880px) {
+  html, body { overflow-x: hidden; }
+  .wrap { width: min(calc(100% - 24px), var(--shell, 1120px)) !important; }
+  .card-media img.ph, .card-media svg { max-width: 100%; }
+  .promo-hero, .promo, .order-card, .contact-card, .free-adds { max-width: 100%; }
+}
